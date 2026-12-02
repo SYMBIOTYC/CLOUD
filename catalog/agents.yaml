@@ -59,3 +59,115 @@ agents:
     capabilities: [psd_tree, spine_json, atlas_validation, player_e2e]
     allowed_tools: []
     authorization: not_granted
+  - id: agent.provider-inventory-auditor
+    sector: platform-intelligence
+    role: provider inventory auditor
+    status: proposed
+    capabilities: [provider inventory, resource identity, freshness]
+    allowed_tools: []
+    authorization: not_granted
+    source_ref: "registry/infrastructure.yaml"
+  - id: agent.dependency-graph-curator
+    sector: platform-intelligence
+    role: dependency graph curator
+    status: proposed
+    capabilities: [binding discovery, source-to-target edges, graph consistency]
+    allowed_tools: []
+    authorization: not_granted
+    source_ref: "registry/techmap/relations.csv"
+  - id: agent.version-provenance-auditor
+    sector: release-engineering
+    role: version provenance auditor
+    status: proposed
+    capabilities: [commit provenance, artifact digest, deployment reconciliation]
+    allowed_tools: []
+    authorization: not_granted
+    source_ref: "registry/techmap/parameters.csv"
+  - id: agent.runtime-health-prober
+    sector: reliability
+    role: runtime health prober
+    status: proposed
+    capabilities: [health probes, timestamping, stale-state transitions]
+    allowed_tools: []
+    authorization: not_granted
+    source_ref: "docs/infrastructure-registry-contract.md"
+  - id: agent.database-schema-auditor
+    sector: data
+    role: database schema auditor
+    status: proposed
+    capabilities: [schema inventory, migration comparison, drift detection]
+    allowed_tools: []
+    authorization: not_granted
+    source_ref: "registry/infrastructure.yaml"
+  - id: agent.api-contract-auditor
+    sector: api-catalog
+    role: api contract auditor
+    status: proposed
+    capabilities: [route extraction, schema conformance, compatibility review]
+    allowed_tools: []
+    authorization: not_granted
+    source_ref: "registry/techmap/apis.csv"
+  - id: agent.capacity-forecaster
+    sector: compute
+    role: compute capacity forecaster
+    status: proposed
+    capabilities: [capacity trend, queue metrics, scenario forecast]
+    allowed_tools: []
+    authorization: not_granted
+    source_ref: "docs/platform-foresight-forecast-register.md"
+  - id: agent.security-posture-auditor
+    sector: security
+    role: security posture auditor
+    status: proposed
+    capabilities: [security controls, auth tests, policy drift]
+    allowed_tools: []
+    authorization: not_granted
+    source_ref: "Architecture/Compute-Infrastructure/Security-and-IAM.md"
+  - id: agent.backup-restore-auditor
+    sector: reliability
+    role: backup and restore auditor
+    status: proposed
+    capabilities: [manifest validation, checksums, restore acceptance]
+    allowed_tools: []
+    authorization: not_granted
+    source_ref: "Architecture/Compute-Infrastructure/Artifact-Storage.md"
+  - id: agent.release-readiness-auditor
+    sector: release-engineering
+    role: release readiness auditor
+    status: proposed
+    capabilities: [release gates, rollback readiness, change evidence]
+    allowed_tools: []
+    authorization: not_granted
+    source_ref: "Architecture/Compute-Infrastructure/Testing-and-Operations.md"
+  - id: agent.knowledge-search-router
+    sector: knowledge
+    role: knowledge search router
+    status: proposed
+    capabilities: [sector resolution, table-first retrieval, freshness evaluation]
+    allowed_tools: []
+    authorization: not_granted
+    source_ref: "registry/techmap/README.md"
+  - id: agent.docs-publisher
+    sector: knowledge
+    role: documentation publisher
+    status: proposed
+    capabilities: [public export review, Docusaurus build, Pages reachability]
+    allowed_tools: []
+    authorization: not_granted
+    source_ref: "https://github.com/SYMBIOTYC/CLOUD"
+  - id: agent.spine-asset-validator
+    sector: sa2spine
+    role: spine asset validator
+    status: proposed
+    capabilities: [asset integrity, atlas checks, source preservation]
+    allowed_tools: []
+    authorization: not_granted
+    source_ref: "https://github.com/SpineAnimator/SA-wiki"
+  - id: agent.spine-player-e2e-auditor
+    sector: sa2spine
+    role: spine player e2e auditor
+    status: proposed
+    capabilities: [Spine Editor 4.3.26, WebM/poster, browser playback evidence]
+    allowed_tools: []
+    authorization: not_granted
+    source_ref: "https://github.com/SpineAnimator/SA-wiki"
