@@ -1,0 +1,35 @@
+schema_version: "1.0"
+catalog: "Symbiotyc Cloud API Wiki Publication Status"
+observed_at: "2026-12-02T16:57:15Z"
+site:
+  url: "https://symbiotyc.github.io/CLOUD/"
+  source_repository: "https://github.com/SYMBIOTYC/CLOUD"
+  deployment_target: "GitHub Pages"
+  state: "deployed"
+  independent_http_probe: "unverified"
+  notes: "GitHub Pages deployment job succeeded. The web fetch path did not provide an independently verifiable HTTP response; do not equate deployment success with external reachability."
+workflow:
+  run_id: 46929938564
+  run_url: "https://github.com/SYMBIOTYC/CLOUD/actions/runs/46929938564"
+  head_commit: "411a50b5e1ab1452e41a3880c026c403da83235a"
+  conclusion: "success"
+  jobs:
+    - name: "build"
+      conclusion: "success"
+      gates:
+        - "npm dependency installation"
+        - "machine-readable catalog validation"
+        - "Docusaurus build"
+        - "GitHub Pages artifact upload"
+    - name: "deploy"
+      conclusion: "success"
+      gates:
+        - "GitHub Pages deploy action"
+artifact:
+  name: "github-pages"
+  size_bytes: 296727
+  sha256: "b7802618210489a7da8dab41d0cd0eaf6182a199f0c7ed7c209ef783aa717a00"
+api_runtime:
+  base_url: null
+  public_routes_verified: false
+  notes: "Publishing documentation does not prove that control-plane API routes are publicly reachable or authenticated."
