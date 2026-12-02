@@ -1,20 +1,20 @@
 const COLLECTIONS = [
-  ['api', 'apis'],
-  ['agent', 'agents'],
-  ['component', 'components'],
-  ['relation', 'relations'],
-  ['parameter', 'parameters']
+  ['api', 'apis', 'catalog/apis.yaml'],
+  ['agent', 'agents', 'catalog/agents.yaml'],
+  ['component', 'components', 'catalog/components.yaml'],
+  ['relation', 'relations', 'catalog/relations.yaml'],
+  ['parameter', 'parameters', 'catalog/platform-parameters.yaml']
 ];
 
 export function buildIndex(catalogs, generatedAt = new Date().toISOString()) {
   const records = [];
-  for (const [kind, collection] of COLLECTIONS) {
+  for (const [kind, collection, sourcePath] of COLLECTIONS) {
     for (const item of catalogs[collection] ?? []) {
       records.push({
         ...item,
         id: item.id,
         kind,
-        source_ref: item.source_ref ?? item.source ?? `catalog/${collection}.yaml`,
+        source_ref: item.source_ref ?? item.source ?? sourcePath,
         snapshot_date: catalogs.snapshot_date ?? generatedAt
       });
     }
