@@ -29,3 +29,8 @@ title: Evidence and Status Model
 - Missing data is never interpreted as success.
 
 Every catalog row must link to a source and include an observation timestamp. Revalidate time-sensitive data before using it for operational decisions.
+
+
+## Public documentation parameter baseline
+
+See [catalog/platform-parameters.yaml](../catalog/platform-parameters.yaml) for the pinned documentation engine, local-search plugin, Node.js minimum and OpenAPI version. Runtime infrastructure parameters remain in the restricted TechMap unless explicitly approved for public release.
