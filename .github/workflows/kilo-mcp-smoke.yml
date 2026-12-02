@@ -34,7 +34,7 @@ jobs:
               ...init,
               signal: AbortSignal.timeout(timeout),
               headers: {
-                accept: "application/json",
+                accept: "application/json, text/event-stream",
                 ...(init.body ? { "content-type": "application/json" } : {}),
                 ...(init.headers || {})
               }
@@ -63,10 +63,25 @@ jobs:
             })
           });
           assert.equal(initialize.jsonrpc, "2.0");
-          assert.equal(initialize.result?.protocolVersion, "2025-03-26");
+          const protocolVersion = initialize.result?.protocolVersion;
+          assert.equal(protocolVersion, "2025-03-26");
+
+          const notification = await fetch(base + "/mcp", {
+            method: "POST",
+            signal: AbortSignal.timeout(timeout),
+            headers: {
+              accept: "application/json, text/event-stream",
+              "content-type": "application/json",
+              "MCP-Protocol-Version": protocolVersion
+            },
+            body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" })
+          });
+          assert.ok([200, 202, 204].includes(notification.status),
+            `notifications/initialized returned HTTP ${notification.status}`);
 
           const listed = await readJson("/mcp", {
             method: "POST",
+            headers: { "MCP-Protocol-Version": protocolVersion },
             body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} })
           });
           const tool = listed.result?.tools?.find(item => item.name === "kilo_free_infer");
@@ -75,6 +90,7 @@ jobs:
 
           const called = await readJson("/mcp", {
             method: "POST",
+            headers: { "MCP-Protocol-Version": protocolVersion },
             body: JSON.stringify({
               jsonrpc: "2.0",
               id: 3,
