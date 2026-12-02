@@ -1,0 +1,24 @@
+schema_version: "1.0"
+catalog: "Symbiotyc Cloud Public Relationship Map"
+snapshot_date: "2026-12-02"
+relationships:
+  - id: edge.amphetamin.group
+    from: component.amphetamin-mcp
+    to: component.group
+    type: compute_intent_submission
+    status: architecture_documented_runtime_unverified
+  - id: edge.group.compute-classes
+    from: component.group
+    to: component.compute-classes
+    type: worker_class_coordination
+    status: contract_documented_persistent_capacity_unverified
+  - id: edge.cloud.ecosystem-registry
+    from: component.cloud
+    to: component.ecosystem-registry
+    type: catalog_reference
+    status: public_source_link
+  - id: edge.cloud.docs
+    from: component.cloud
+    to: component.public-api-wiki
+    type: publishes_documentation
+    status: workflow_source_added_pages_pending

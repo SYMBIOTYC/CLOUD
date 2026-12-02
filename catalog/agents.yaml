@@ -1,0 +1,61 @@
+schema_version: "1.0"
+catalog: "Symbiotyc Cloud Agent Catalog"
+snapshot_date: "2026-12-02"
+authorization_source: false
+agents:
+  - id: agent.platform-intelligence-core
+    sector: platform-intelligence
+    role: reconcile repositories, resources, versions and dependencies
+    status: proposed
+    capabilities: [repository_discovery, provenance_mapping, dependency_graph]
+    allowed_tools: []
+    authorization: not_granted
+  - id: agent.knowledge-curator
+    sector: knowledge
+    role: maintain TechMap rows, evidence and freshness
+    status: proposed
+    capabilities: [table_first_lookup, source_evidence, stale_marking]
+    allowed_tools: []
+    authorization: not_granted
+  - id: agent.api-catalog-maintainer
+    sector: api-catalog
+    role: extract routes, validate schemas and maintain OpenAPI
+    status: proposed
+    capabilities: [route_inventory, schema_validation, docs_generation]
+    allowed_tools: []
+    authorization: not_granted
+  - id: agent.compute-scheduler
+    sector: compute
+    role: preview worker eligibility, quota and placement
+    status: blocked_preview_only
+    capabilities: [capacity_preview, quota_evaluation]
+    allowed_tools: []
+    authorization: not_granted
+  - id: agent.worker-runtime
+    sector: compute
+    role: execute bounded isolated tasks
+    status: target_contract
+    capabilities: [isolated_execution, lease_handling, artifact_reporting]
+    allowed_tools: []
+    authorization: not_granted
+  - id: agent.security-reviewer
+    sector: security
+    role: review authentication, authorization and capability boundaries
+    status: proposed
+    capabilities: [auth_audit, schema_validation, policy_review]
+    allowed_tools: []
+    authorization: not_granted
+  - id: agent.recovery-operator
+    sector: reliability
+    role: maintain backup and restore evidence
+    status: proposed
+    capabilities: [restore_drills, integrity_checks, recovery_metrics]
+    allowed_tools: []
+    authorization: not_granted
+  - id: agent.sa2spine-pipeline
+    sector: sa2spine
+    role: coordinate PSD-to-Spine artifact workflows
+    status: proposed
+    capabilities: [psd_tree, spine_json, atlas_validation, player_e2e]
+    allowed_tools: []
+    authorization: not_granted

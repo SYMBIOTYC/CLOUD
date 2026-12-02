@@ -1,0 +1,147 @@
+openapi: 3.1.0
+info:
+  title: Symbiotyc Cloud Control Plane — observed route inventory
+  version: 0.1.0
+  description: >-
+    Partial route inventory extracted from source-level evidence as of 2026-12-02.
+    This is not a complete production API contract. No public server URL is verified.
+    Authentication, request/response schemas, rate limits and live availability are
+    not established by this document. Do not generate production clients from this
+    partial inventory.
+  contact:
+    name: Symbiotyc Cloud
+    url: https://github.com/SYMBIOTYC/CLOUD
+tags:
+  - name: Inventory
+    description: Source-observed read-only inventory routes.
+  - name: Preview
+    description: Non-dispatching planning and failover preview routes.
+paths:
+  /v1/providers:
+    get:
+      operationId: listProviders
+      tags: [Inventory]
+      summary: List provider records
+      description: Source-observed route. Live authenticated behavior and response schema are unverified.
+      x-symbiotyc-evidence: source-observed
+      x-symbiotyc-auth: protected-auth-pending
+      responses:
+        '200':
+          description: Response shape not yet verified.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+  /v1/resources:
+    get:
+      operationId: listResources
+      tags: [Inventory]
+      summary: List resource records
+      description: Source-observed route. Live authenticated behavior and response schema are unverified.
+      x-symbiotyc-evidence: source-observed
+      x-symbiotyc-auth: protected-auth-pending
+      responses:
+        '200':
+          description: Response shape not yet verified.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+  /v1/agents:
+    get:
+      operationId: listAgents
+      tags: [Inventory]
+      summary: List agent records
+      description: Source-observed route. Live authenticated behavior and response schema are unverified.
+      x-symbiotyc-evidence: source-observed
+      x-symbiotyc-auth: protected-auth-pending
+      responses:
+        '200':
+          description: Response shape not yet verified.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+  /v1/quotas:
+    get:
+      operationId: listQuotas
+      tags: [Inventory]
+      summary: List quota records
+      description: Source-observed route. Live authenticated behavior and response schema are unverified.
+      x-symbiotyc-evidence: source-observed
+      x-symbiotyc-auth: protected-auth-pending
+      responses:
+        '200':
+          description: Response shape not yet verified.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+  /v1/quotas/summary:
+    get:
+      operationId: getQuotaSummary
+      tags: [Inventory]
+      summary: Get quota summary
+      description: Source-observed route. Live authenticated behavior and response schema are unverified.
+      x-symbiotyc-evidence: source-observed
+      x-symbiotyc-auth: protected-auth-pending
+      responses:
+        '200':
+          description: Response shape not yet verified.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+  /v1/scheduler/preview:
+    post:
+      operationId: previewScheduling
+      tags: [Preview]
+      summary: Preview a scheduling decision
+      description: Source-observed preview route. This does not reserve capacity or dispatch work; request and response schemas are unverified.
+      x-symbiotyc-evidence: source-observed
+      x-symbiotyc-auth: protected-auth-pending
+      x-symbiotyc-side-effect: preview-only
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          description: Preview response shape not yet verified.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+  /v1/failover/preview:
+    post:
+      operationId: previewFailover
+      tags: [Preview]
+      summary: Preview a failover decision
+      description: Source-observed preview route. This does not execute failover; request and response schemas are unverified.
+      x-symbiotyc-evidence: source-observed
+      x-symbiotyc-auth: protected-auth-pending
+      x-symbiotyc-side-effect: preview-only
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          description: Preview response shape not yet verified.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true

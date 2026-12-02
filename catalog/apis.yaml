@@ -1,0 +1,69 @@
+schema_version: "1.0"
+catalog: "Symbiotyc Cloud API Catalog"
+snapshot_date: "2026-12-02"
+base_url: null
+base_url_status: "not_verified_public"
+entries:
+  - id: api.control.providers
+    sector: control-plane
+    method: GET
+    path: /v1/providers
+    side_effect: read
+    status: source_observed
+    auth: protected_auth_pending
+    request_schema: unknown
+    response_schema: unknown
+  - id: api.control.resources
+    sector: control-plane
+    method: GET
+    path: /v1/resources
+    side_effect: read
+    status: source_observed
+    auth: protected_auth_pending
+    request_schema: unknown
+    response_schema: unknown
+  - id: api.control.agents
+    sector: control-plane
+    method: GET
+    path: /v1/agents
+    side_effect: read
+    status: source_observed
+    auth: protected_auth_pending
+    request_schema: unknown
+    response_schema: unknown
+  - id: api.control.quotas
+    sector: control-plane
+    method: GET
+    path: /v1/quotas
+    side_effect: read
+    status: source_observed
+    auth: protected_auth_pending
+    request_schema: unknown
+    response_schema: unknown
+  - id: api.control.quotas_summary
+    sector: control-plane
+    method: GET
+    path: /v1/quotas/summary
+    side_effect: read
+    status: source_observed
+    auth: protected_auth_pending
+    request_schema: unknown
+    response_schema: unknown
+  - id: api.control.scheduler_preview
+    sector: control-plane
+    method: POST
+    path: /v1/scheduler/preview
+    side_effect: preview_only
+    status: source_observed
+    auth: protected_auth_pending
+    request_schema: unknown
+    response_schema: unknown
+  - id: api.control.failover_preview
+    sector: control-plane
+    method: POST
+    path: /v1/failover/preview
+    side_effect: preview_only
+    status: source_observed
+    auth: protected_auth_pending
+    request_schema: unknown
+    response_schema: unknown

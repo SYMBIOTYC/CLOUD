@@ -1,0 +1,11 @@
+:root {
+  --ifm-color-primary: #3157a4;
+  --ifm-color-primary-dark: #2c4e93;
+  --ifm-color-primary-darker: #29498b;
+  --ifm-color-primary-darkest: #223c72;
+  --ifm-color-primary-light: #3d66b8;
+  --ifm-color-primary-lighter: #466fc0;
+  --ifm-color-primary-lightest: #6588cd;
+}
+.heroBanner { padding: 4rem 0; text-align: left; }
+.statusNote { border-left: 4px solid var(--ifm-color-primary); padding: 0.75rem 1rem; background: var(--ifm-background-surface-color); }

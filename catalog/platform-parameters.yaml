@@ -1,0 +1,32 @@
+schema_version: "1.0"
+catalog: "Symbiotyc Cloud Public Platform Parameters"
+snapshot_date: "2026-12-02"
+parameters:
+  - id: docs.engine.docusaurus
+    sector: documentation
+    name: Docusaurus
+    value: "3.10.2"
+    value_type: semver
+    status: pinned_dependency
+    source: https://github.com/meta/docusaurus/releases
+  - id: docs.search.local
+    sector: documentation
+    name: docusaurus-search-local
+    value: "0.55.3"
+    value_type: semver
+    status: pinned_dependency
+    source: https://github.com/easyops-cn/docusaurus-search-local/releases
+  - id: docs.runtime.node
+    sector: documentation
+    name: Node.js minimum
+    value: ">=20"
+    value_type: version_constraint
+    status: upstream_requirement
+    source: https://docusaurus.io/docs/installation
+  - id: docs.openapi.version
+    sector: api-catalog
+    name: OpenAPI specification
+    value: "3.1.0"
+    value_type: semver
+    status: used_for_partial_route_inventory
+    source: https://spec.openapis.org/oas/v3.1.0
