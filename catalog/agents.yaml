@@ -61,7 +61,7 @@ agents:
     authorization: not_granted
   - id: agent.provider-inventory-auditor
     sector: platform-intelligence
-    role: provider inventory auditor
+    role: reconcile provider resources and account-scope metadata
     status: proposed
     capabilities: [provider inventory, resource identity, freshness]
     allowed_tools: []
@@ -69,7 +69,7 @@ agents:
     source_ref: "registry/infrastructure.yaml"
   - id: agent.dependency-graph-curator
     sector: platform-intelligence
-    role: dependency graph curator
+    role: map and validate typed component relationships
     status: proposed
     capabilities: [binding discovery, source-to-target edges, graph consistency]
     allowed_tools: []
@@ -77,7 +77,7 @@ agents:
     source_ref: "registry/techmap/relations.csv"
   - id: agent.version-provenance-auditor
     sector: release-engineering
-    role: version provenance auditor
+    role: join source commit, build artifact, provider version and deployment evidence
     status: proposed
     capabilities: [commit provenance, artifact digest, deployment reconciliation]
     allowed_tools: []
@@ -85,7 +85,7 @@ agents:
     source_ref: "registry/techmap/parameters.csv"
   - id: agent.runtime-health-prober
     sector: reliability
-    role: runtime health prober
+    role: run bounded independent health checks and mark stale evidence
     status: proposed
     capabilities: [health probes, timestamping, stale-state transitions]
     allowed_tools: []
@@ -93,7 +93,7 @@ agents:
     source_ref: "docs/infrastructure-registry-contract.md"
   - id: agent.database-schema-auditor
     sector: data
-    role: database schema auditor
+    role: catalogue database objects and migration history
     status: proposed
     capabilities: [schema inventory, migration comparison, drift detection]
     allowed_tools: []
@@ -101,7 +101,7 @@ agents:
     source_ref: "registry/infrastructure.yaml"
   - id: agent.api-contract-auditor
     sector: api-catalog
-    role: api contract auditor
+    role: compare source routes, OpenAPI and request/response schemas
     status: proposed
     capabilities: [route extraction, schema conformance, compatibility review]
     allowed_tools: []
@@ -117,7 +117,7 @@ agents:
     source_ref: "docs/platform-foresight-forecast-register.md"
   - id: agent.security-posture-auditor
     sector: security
-    role: security posture auditor
+    role: review authentication, authorization, MFA and exposed capabilities
     status: proposed
     capabilities: [security controls, auth tests, policy drift]
     allowed_tools: []
@@ -125,7 +125,7 @@ agents:
     source_ref: "Architecture/Compute-Infrastructure/Security-and-IAM.md"
   - id: agent.backup-restore-auditor
     sector: reliability
-    role: backup and restore auditor
+    role: track backup manifests, integrity and restore drill evidence
     status: proposed
     capabilities: [manifest validation, checksums, restore acceptance]
     allowed_tools: []
@@ -133,7 +133,7 @@ agents:
     source_ref: "Architecture/Compute-Infrastructure/Artifact-Storage.md"
   - id: agent.release-readiness-auditor
     sector: release-engineering
-    role: release readiness auditor
+    role: verify test gates, rollback evidence and release provenance
     status: proposed
     capabilities: [release gates, rollback readiness, change evidence]
     allowed_tools: []
@@ -141,7 +141,7 @@ agents:
     source_ref: "Architecture/Compute-Infrastructure/Testing-and-Operations.md"
   - id: agent.knowledge-search-router
     sector: knowledge
-    role: knowledge search router
+    role: route lookups to the correct TechMap sector before external search
     status: proposed
     capabilities: [sector resolution, table-first retrieval, freshness evaluation]
     allowed_tools: []
@@ -149,7 +149,7 @@ agents:
     source_ref: "registry/techmap/README.md"
   - id: agent.docs-publisher
     sector: knowledge
-    role: documentation publisher
+    role: build and publish allowlisted public documentation
     status: proposed
     capabilities: [public export review, Docusaurus build, Pages reachability]
     allowed_tools: []
@@ -157,7 +157,7 @@ agents:
     source_ref: "https://github.com/SYMBIOTYC/CLOUD"
   - id: agent.spine-asset-validator
     sector: sa2spine
-    role: spine asset validator
+    role: validate PSD-derived assets, atlas paths and artifact manifests
     status: proposed
     capabilities: [asset integrity, atlas checks, source preservation]
     allowed_tools: []
@@ -165,7 +165,7 @@ agents:
     source_ref: "https://github.com/SpineAnimator/SA-wiki"
   - id: agent.spine-player-e2e-auditor
     sector: sa2spine
-    role: spine player e2e auditor
+    role: verify real editor import and desktop/mobile playback
     status: proposed
     capabilities: [Spine Editor 4.3.26, WebM/poster, browser playback evidence]
     allowed_tools: []
