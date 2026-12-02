@@ -30,3 +30,8 @@ Every future registered agent must publish:
 - Denied-by-default permissions and explicit prohibited operations.
 
 An agent catalog row is descriptive metadata, never a credential or authorization grant.
+
+
+## Machine-readable agent catalog
+
+See [catalog/agents.yaml](../catalog/agents.yaml). It is intended for fast lookup by other agents and networks. The catalog is descriptive only; every entry has an explicit authorization state and none of the proposed roles receives execution permissions from catalog presence.
