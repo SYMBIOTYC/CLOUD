@@ -41,3 +41,8 @@ The [OpenAPI 3.1 route inventory](../openapi/symbiotyc-cloud-observed.openapi.ya
 ## Proposed API domains (not deployed claims)
 
 Future catalog sections may cover identity and policy, agent registry, compute jobs, worker lifecycle, artifact storage, knowledge search, audit and observability. They remain proposals until an owning source repository provides a contract and test evidence.
+
+
+## Machine-readable catalog
+
+The canonical public-safe route list is available at [catalog/apis.yaml](../catalog/apis.yaml). It preserves stable API IDs and status/auth/schema fields for agent consumers. The partial [OpenAPI document](../openapi/symbiotyc-cloud-observed.openapi.yaml) is maintained alongside this table.
