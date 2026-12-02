@@ -1,0 +1,32 @@
+---
+title: Agent Catalog
+---
+
+# Symbiotyc Cloud Agent Catalog
+
+This catalog distinguishes agent roles from deployed services. A role marked `proposed` or `blocked` is not a running autonomous agent and has no execution authority.
+
+| Agent ID | Sector | Responsibility | Status | Capability boundary |
+|---|---|---|---|---|
+| `agent.platform-intelligence-core` | Platform Intelligence | Reconcile repositories, resources, versions and dependencies | Proposed | Read-only inventory; changes via reviewed PR |
+| `agent.knowledge-curator` | Knowledge | Maintain TechMap rows, evidence and freshness | Proposed | Cannot grant permissions or change source-of-truth registries unreviewed |
+| `agent.api-catalog-maintainer` | API Catalog | Extract routes, validate schemas and update OpenAPI | Proposed | Source-derived contracts only; no production invocation |
+| `agent.compute-scheduler` | Compute | Evaluate worker eligibility, quota and placement | Blocked / preview-only | No production dispatch |
+| `agent.worker-runtime` | Compute | Execute bounded, isolated tasks | Target contract | Requires worker identity, lease and policy enforcement |
+| `agent.security-reviewer` | Security | Review authentication, authorization and capability boundaries | Proposed | Read-only review; no secret extraction |
+| `agent.recovery-operator` | Reliability | Maintain backup/restore evidence and recovery procedures | Proposed | Non-production drills only until separately authorized |
+| `agent.sa2spine-pipeline` | SA/2Spine | Coordinate PSD-to-Spine artifact workflows | Proposed | Real Spine Editor import and desktop/mobile playback required for E2E acceptance |
+
+## Required agent manifest fields
+
+Every future registered agent must publish:
+
+- Stable `agent_id`, name, owner, sector and manifest version.
+- Purpose, input/output schema and supported protocol versions.
+- Capability IDs and exact allowed invocation IDs.
+- Tenant scope, data classification, authorization policy and approval requirements.
+- Side-effect classes, idempotency, retry and timeout behavior.
+- Evidence sources, health state, last-seen timestamp and version provenance.
+- Denied-by-default permissions and explicit prohibited operations.
+
+An agent catalog row is descriptive metadata, never a credential or authorization grant.
