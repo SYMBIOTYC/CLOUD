@@ -2,7 +2,7 @@
 
 Public, searchable API and agent catalog for the Symbiotyc Cloud Platform.
 
-The canonical operational inventory and private implementation notes remain in [SYMBIOTYC-CLOUD-WIKI](https://github.com/SYMBIOTYC/SYMBIOTYC-CLOUD-WIKI). This public repository contains only intentionally publishable contracts and architecture summaries.
+The canonical operational inventory and private implementation notes remain in [private Cloud Wiki] (private Cloud Wiki; access-controlled). This public repository contains only intentionally publishable contracts and architecture summaries.
 
 The documentation site is built with Docusaurus and published through GitHub Pages.
 
@@ -27,3 +27,20 @@ The documentation uses Docusaurus 3.10.2 and local search plugin 0.55.3. Node.js
 - `openapi/symbiotyc-cloud-observed.openapi.yaml`
 
 These files are intended for fast agent lookup. Catalogs are descriptive metadata, not authorization grants. Source-observed routes are not necessarily publicly reachable APIs.
+
+## SYMBIOTYC Cloud — Documentation & Integration
+
+### Canonical Documentation
+- [Public API Wiki](https://github.com/SYMBIOTYC/CLOUD)
+- [Public Site](https://symbiotyc.github.io/CLOUD/) — target URL; live publication not verified — target URL; live publication not verified
+
+### Component Documentation
+- Sector: Public API Wiki / API Catalog
+- [Canonical sector documentation](<https://github.com/SYMBIOTYC/CLOUD>)
+- Component repository: https://github.com/SYMBIOTYC/CLOUD
+
+### Ownership
+- Platform architecture: private Cloud Wiki
+- Public API contracts and catalogs: SYMBIOTYC/CLOUD
+- Component implementation: this repository
+- Cross-project inventory and relationships: SYMBIOTYC/Ecosystem-Registry
