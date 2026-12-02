@@ -30,3 +30,17 @@ parameters:
     value_type: semver
     status: used_for_partial_route_inventory
     source: https://spec.openapis.org/oas/v3.1.0
+  - id: docs.techmap.index.schema
+    sector: knowledge
+    name: Public TechMap index schema version
+    value: "1.0"
+    value_type: semver
+    status: source_defined_build_pending
+    source: docs/techmap-lookup.md
+  - id: docs.techmap.index.path
+    sector: knowledge
+    name: Public TechMap index path
+    value: "/techmap/index.json"
+    value_type: static_path
+    status: build_generated_http_unverified
+    source: docs/techmap-lookup.md
