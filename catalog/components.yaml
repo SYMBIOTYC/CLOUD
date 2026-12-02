@@ -1,0 +1,49 @@
+schema_version: "1.0"
+catalog: "Symbiotyc Cloud Public Component Catalog"
+snapshot_date: "2026-12-02"
+components:
+  - id: component.cloud
+    sector: platform
+    name: Symbiotyc Cloud foundation
+    source: https://github.com/SYMBIOTYC/CLOUD
+    status: source_repository_initialized
+  - id: component.public-api-wiki
+    sector: knowledge
+    name: Symbiotyc Cloud API Wiki
+    source: https://github.com/SYMBIOTYC/CLOUD
+    status: pages_deployment_pending
+  - id: component.group
+    sector: compute
+    name: GROUP Compute Control Plane
+    source: https://github.com/SYMBIOTYC/GROUP
+    status: source_observed_runtime_gates_pending
+  - id: component.compute-classes
+    sector: compute
+    name: Compute class contracts
+    source: https://github.com/SYMBIOTYC/CLOUD-COMPUTE
+    status: repository_and_ci_observed
+  - id: component.cpu
+    sector: compute
+    name: CPU worker class
+    source: https://github.com/SYMBIOTYC/CLOUD-CPU
+    status: repository_and_ci_observed
+  - id: component.vps
+    sector: compute
+    name: VPS worker class
+    source: https://github.com/SYMBIOTYC/CLOUD-VPS
+    status: repository_and_ci_observed
+  - id: component.ecosystem-registry
+    sector: registry
+    name: Ecosystem Registry
+    source: https://github.com/SYMBIOTYC/Ecosystem-Registry
+    status: canonical_public_registry
+  - id: component.plugins
+    sector: integration
+    name: Public plugin workflow and runtime
+    source: https://github.com/SYMBIOTYC/PLUGINS
+    status: source_observed
+  - id: component.amphetamin-mcp
+    sector: integration
+    name: AMPHETAMIN MCP integration
+    source: https://github.com/SYMBIOTYC/GROUP
+    status: architecture_documented_e2e_pending
