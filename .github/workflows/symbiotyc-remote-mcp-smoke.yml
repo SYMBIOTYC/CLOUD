@@ -1,0 +1,101 @@
+name: Symbiotyc Remote MCP health and tool-list smoke
+
+on:
+  push:
+    branches: [main, ci/symbiotyc-mcp-smoke]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: symbiotyc-remote-mcp-smoke
+  cancel-in-progress: true
+
+jobs:
+  remote-mcp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public RemoteView and Browser MCP endpoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+
+          const endpoints = [
+            {
+              name: "symbiotyc-remoteview",
+              base: "https://symbiotyc-remoteview-mcp.vladyslavchaplygin.workers.dev",
+              requiredTools: ["remote_pair", "remote_status", "remote_execute", "remote_job_result"]
+            },
+            {
+              name: "symbiotyc-browser-remote",
+              base: "https://symbiotyc-browser-mcp.vladyslavchaplygin.workers.dev",
+              requiredTools: ["symbiotyc_session", "symbiotyc_open", "symbiotyc_read", "symbiotyc_act", "symbiotyc_run"]
+            }
+          ];
+
+          async function jsonRequest(url, init = {}) {
+            const response = await fetch(url, {
+              ...init,
+              signal: AbortSignal.timeout(15000),
+              headers: {
+                accept: "application/json, text/event-stream",
+                ...(init.body ? { "content-type": "application/json" } : {}),
+                ...(init.headers || {})
+              }
+            });
+            const raw = await response.text();
+            assert.equal(response.ok, true, `${url} returned HTTP ${response.status}: ${raw.slice(0, 300)}`);
+            return JSON.parse(raw);
+          }
+
+          const results = [];
+          for (const endpoint of endpoints) {
+            const health = await jsonRequest(endpoint.base + "/health");
+            assert.equal(health.ok, true, `${endpoint.name} health not ok`);
+            assert.equal(health.name, endpoint.name, `${endpoint.name} health identity mismatch`);
+
+            const initialized = await jsonRequest(endpoint.base + "/mcp", {
+              method: "POST",
+              body: JSON.stringify({
+                jsonrpc: "2.0",
+                id: 1,
+                method: "initialize",
+                params: {
+                  protocolVersion: "2025-03-26",
+                  capabilities: {},
+                  clientInfo: { name: "symbiotyc-public-smoke", version: "1.0.0" }
+                }
+              })
+            });
+            assert.equal(initialized.jsonrpc, "2.0");
+            const protocol = initialized.result?.protocolVersion;
+            assert.equal(typeof protocol, "string");
+
+            const listed = await jsonRequest(endpoint.base + "/mcp", {
+              method: "POST",
+              headers: { "MCP-Protocol-Version": protocol },
+              body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} })
+            });
+            const tools = listed.result?.tools;
+            assert.ok(Array.isArray(tools), `${endpoint.name} did not return tools/list`);
+            const names = tools.map(tool => tool.name);
+            for (const required of endpoint.requiredTools) {
+              assert.ok(names.includes(required), `${endpoint.name} is missing advertised tool: ${required}`);
+            }
+
+            results.push({
+              service: endpoint.name,
+              version: health.version,
+              protocol,
+              health: "ok",
+              tool_count: names.length,
+              tools: names
+            });
+          }
+
+          console.log(JSON.stringify({ status: "PASS", services: results }));
+          NODE
