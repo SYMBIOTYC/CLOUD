@@ -19,3 +19,8 @@ This page contains public-safe architectural components. Internal resource ident
 ## Component status requirements
 
 A component entry must distinguish source existence, configured state, provider deployment, independent health and end-to-end verification. A repository URL alone proves only that the source repository exists.
+
+
+## Machine-readable component catalog
+
+See [catalog/components.yaml](../catalog/components.yaml) for stable component IDs, sector, canonical public source and maturity status.
