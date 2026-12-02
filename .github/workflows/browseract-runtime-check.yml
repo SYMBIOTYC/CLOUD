@@ -1,0 +1,38 @@
+name: BrowserAct CLI runtime verification
+
+on:
+  push:
+    branches: [ci/browseract-runtime-check]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browseract-runtime-verification
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: false
+
+      - name: Install Python 3.12
+        run: uv python install 3.12
+
+      - name: Install BrowserAct CLI
+        run: uv tool install browser-act-cli --python 3.12
+
+      - name: Verify BrowserAct CLI
+        run: browser-act --version
+
+      - name: Verify BrowserAct core skill bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          browser-act get-skills core --skill-version 2.0.2
