@@ -19,3 +19,8 @@ Relationships are typed, directed edges. A documented architecture edge is not p
 `relation_id`, `from_component_id`, `to_component_id`, `relation_type`, `mechanism`, `status`, `observed_at`, `source_ref`, `confidence`, `verification_method`.
 
 Never infer a runtime edge from a README link alone. Use provider binding readback, source manifests or authenticated end-to-end evidence, and retain the exact evidence class.
+
+
+## Machine-readable relationship catalog
+
+See [catalog/relations.yaml](../catalog/relations.yaml). The file uses stable component IDs and is checked for valid source/target references by CI.
