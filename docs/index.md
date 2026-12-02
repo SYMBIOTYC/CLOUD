@@ -37,3 +37,8 @@ A public, searchable catalog of Symbiotyc Cloud platform interfaces, agent roles
 - [CLOUD-COMPUTE](https://github.com/SYMBIOTYC/CLOUD-COMPUTE), [CLOUD-CPU](https://github.com/SYMBIOTYC/CLOUD-CPU), [CLOUD-VPS](https://github.com/SYMBIOTYC/CLOUD-VPS) — compute class contracts and repository CI.
 
 The private operations Wiki remains the source for restricted implementation evidence. This public site is an intentionally limited mirror, not a replacement.
+
+
+## Machine-readable TechMap
+
+The public, read-only catalog index is generated during every site build: [TechMap lookup contract](./techmap-lookup) · [JSON index](./techmap/index.json). Agents should query stable IDs and sectors before repeating external discovery. The public index is not an authorization source.

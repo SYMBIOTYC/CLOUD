@@ -21,4 +21,9 @@ relationships:
     from: component.cloud
     to: component.public-api-wiki
     type: publishes_documentation
-    status: workflow_source_added_pages_pending
+    status: deployed_http_unverified
+  - id: edge.cloud.techmap-index
+    from: component.cloud
+    to: component.techmap-static-index
+    type: publishes_machine_readable_catalog
+    status: build_generated_http_unverified

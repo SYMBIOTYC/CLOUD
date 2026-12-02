@@ -5,10 +5,13 @@
   "description": "Public API, agent and platform catalog for Symbiotyc Cloud",
   "scripts": {
     "start": "docusaurus start",
-    "build": "docusaurus build",
+    "build": "npm run build:techmap-index && docusaurus build",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
-    "validate:catalogs": "node scripts/validate-catalogs.mjs"
+    "validate:catalogs": "node scripts/validate-catalogs.mjs",
+    "build:techmap-index": "node scripts/build-techmap-index.mjs",
+    "techmap:lookup": "node scripts/techmap-lookup.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
