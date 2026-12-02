@@ -75,6 +75,19 @@ jobs:
             const protocol = initialized.result?.protocolVersion;
             assert.equal(typeof protocol, "string");
 
+            const initializedNotice = await fetch(endpoint.base + "/mcp", {
+              method: "POST",
+              signal: AbortSignal.timeout(15000),
+              headers: {
+                accept: "application/json, text/event-stream",
+                "content-type": "application/json",
+                "MCP-Protocol-Version": protocol
+              },
+              body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" })
+            });
+            assert.ok([200, 202, 204].includes(initializedNotice.status),
+              `${endpoint.name} notifications/initialized returned HTTP ${initializedNotice.status}`);
+
             const listed = await jsonRequest(endpoint.base + "/mcp", {
               method: "POST",
               headers: { "MCP-Protocol-Version": protocol },
