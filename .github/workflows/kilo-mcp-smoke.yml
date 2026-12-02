@@ -3,6 +3,9 @@ name: Kilo MCP live smoke test
 on:
   push:
     branches: [ci/kilo-mcp-smoke]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
 
 permissions:
   contents: read
