@@ -32,8 +32,8 @@ export function buildIndex(catalogs, generatedAt = new Date().toISOString()) {
 
 export function searchIndex(index, filters = {}) {
   const { id, sector, kind, q, limit = 100 } = filters;
-  if (!id && !sector && !kind && !q) throw new Error('Provide at least one filter: id, sector, kind or q');
   if (!Number.isInteger(limit) || limit < 1 || limit > 500) throw new Error('limit must be an integer from 1 to 500');
+  if (!id && !sector && !kind && !q) throw new Error('Provide at least one filter: id, sector, kind or q');
   const needle = q?.toLocaleLowerCase();
   return index.records.filter((record) => {
     if (id && record.id !== id) return false;
