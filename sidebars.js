@@ -2,6 +2,7 @@ module.exports = {
   docs: [
     'index',
     'architecture',
+    'agent-runtime-integrations',
     {
       type: 'category',
       label: 'Catalogs',
