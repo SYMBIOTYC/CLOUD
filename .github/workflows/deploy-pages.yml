@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Validate machine-readable catalogs
+        run: npm run validate:catalogs
       - name: Build documentation
         run: npm run build
       - name: Upload Pages artifact
