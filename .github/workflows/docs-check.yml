@@ -10,6 +10,9 @@ on:
       - '**.json'
       - '**.yaml'
       - '**.yml'
+      - '**.mjs'
+      - 'scripts/**'
+      - 'test/**'
       - 'openapi/**'
 
 permissions:
