@@ -11,7 +11,7 @@ components:
     sector: knowledge
     name: Symbiotyc Cloud API Wiki
     source: https://github.com/SYMBIOTYC/CLOUD
-    status: pages_deployment_pending
+    status: deployed_http_unverified
   - id: component.group
     sector: compute
     name: GROUP Compute Control Plane

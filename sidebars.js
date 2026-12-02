@@ -8,6 +8,7 @@ module.exports = {
       items: ['api-catalog', 'agent-catalog', 'component-catalog', 'relationship-map']
     },
     'platform-parameters',
+    'publication-status',
     'evidence-model',
     'contributing'
   ]

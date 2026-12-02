@@ -9,7 +9,7 @@ A public, searchable catalog of Symbiotyc Cloud platform interfaces, agent roles
 
 <div className="statusNote">
 
-**Publication status:** source repository and documentation structure are initialized. A public Pages deployment and live API reachability are separate acceptance gates and must not be inferred from a successful source commit or CI build.
+**Publication status (2026-12-02):** GitHub Actions build, catalog validation, artifact upload and GitHub Pages deployment all completed successfully in [workflow run #6](https://github.com/SYMBIOTYC/CLOUD/actions/runs/46929938564). Independent HTTP reachability of the public URL has not yet been confirmed. Live API route availability is a separate, unverified gate.
 
 </div>
 
