@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://symbiotyc.cloud/schemas/event-envelope.v1.schema.json",
+  "title": "Symbiotyc Cloud Event Envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "eventId",
+    "tenantId",
+    "projectId",
+    "sourceId",
+    "eventType",
+    "idempotencyKey",
+    "occurredAt",
+    "payload"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "symbiotyc.event.v1" },
+    "eventId": { "type": "string", "format": "uuid" },
+    "tenantId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]{2,62}$" },
+    "projectId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]{2,62}$" },
+    "sourceId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]{2,62}$" },
+    "eventType": { "type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*){1,7}$", "maxLength": 128 },
+    "idempotencyKey": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{16,128}$" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "correlationId": { "type": "string", "format": "uuid" },
+    "payload": { "type": "object", "maxProperties": 256 }
+  }
+}
