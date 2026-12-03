@@ -65,6 +65,7 @@ export function validateOpenApiCatalog(apis, openapi, publicTexts = []) {
   const text = publicTexts.join('\n');
   if (SECRET_PATTERNS.some((pattern) => pattern.test(text))) errors.push('Public export contains a possible credential');
   if (PRIVATE_IP_PATTERNS.some((pattern) => pattern.test(text))) errors.push('Public export contains a private network address');
+  if (PRIVATE_HOST_PATTERN.test(text)) errors.push('Public export contains a private hostname');
 
   return errors;
 }
