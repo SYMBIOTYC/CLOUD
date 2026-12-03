@@ -80,7 +80,7 @@ export function validateOpenApiCatalog(apis, openapi, publicTexts = []) {
       errors.push(`Unknown request schema must retain a requestBody placeholder: ${key}`);
     }
     if (api.response_schema === 'unknown') {
-      const successResponses = Object.entries(operation.responses || {}).filter(([code]) => /^2\\d\\d$/.test(code));
+      const successResponses = Object.entries(operation.responses || {}).filter(([code]) => String(code).startsWith('2'));
       if (!successResponses.length || successResponses.some(([, response]) => {
         const schema = response?.content?.['application/json']?.schema;
         return !schema || schema.type !== 'object' || schema.additionalProperties !== true;
