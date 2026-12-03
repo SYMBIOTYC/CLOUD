@@ -40,4 +40,6 @@ test('rejects likely credentials and private network endpoints in public content
   const errors = validateOpenApiCatalog(catalog, openapi, ['token=ghp_abcdefghijklmnopqrstuvwxyz123456', 'https://10.0.0.8/admin']);
   assert.ok(errors.some((error) => error.includes('possible credential')));
   assert.ok(errors.some((error) => error.includes('private network address')));
+  const hostErrors = validateOpenApiCatalog(catalog, openapi, ['https://control.internal/v1']);
+  assert.ok(hostErrors.some((error) => error.includes('private hostname')));
 });
