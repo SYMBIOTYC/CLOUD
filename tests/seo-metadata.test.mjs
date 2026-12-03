@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile, readdir } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -26,11 +26,12 @@ test("default page metadata includes description, Open Graph and Twitter summary
 test("every documentation page has a unique search description", async () => {
   const docsRoot = fileURLToPath(new URL("../docs/", import.meta.url));
   async function markdownFiles(directory) {
-    const entries = await readdir(directory, { withFileTypes: true });
-    const nested = await Promise.all(entries.map(async entry => {
-      const path = join(directory, entry.name);
-      if (entry.isDirectory()) return markdownFiles(path);
-      return entry.isFile() && /\.(md|mdx)$/.test(entry.name) ? [path] : [];
+    const entries = await readdir(directory);
+    const nested = await Promise.all(entries.map(async name => {
+      const path = join(directory, name);
+      const details = await stat(path);
+      if (details.isDirectory()) return markdownFiles(path);
+      return details.isFile() && /\.(md|mdx)$/.test(name) ? [path] : [];
     }));
     return nested.flat().sort();
   }
