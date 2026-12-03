@@ -61,3 +61,8 @@ test('rejects unknown schemas presented as verified or restrictive contracts', (
   assert.ok(errors.some((error) => error.includes('Schema verification status mismatch: POST /v1/preview')));
   assert.ok(errors.some((error) => error.includes('Unknown response schema must remain explicitly permissive: GET /v1/items')));
 });
+
+test('does not treat a catalog identifier suffix as a private hostname', () => {
+  const errors = validateOpenApiCatalog(catalog, openapi, ['id: docs.search.local']);
+  assert.ok(!errors.some((error) => error.includes('private hostname')));
+});
