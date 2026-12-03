@@ -12,7 +12,7 @@ Last verified: 2026-12-03.
 
 | Component | Verified state | Evidence and boundary |
 |---|---|---|
-| Symbiotyc RemoteView | Public MCP Worker responds; 4 tools advertised | Public GitHub-hosted Ubuntu smoke run [46987223008](https://github.com/SYMBIOTYC/CLOUD/actions/runs/46987223008). Worker health version: `0.1.12`. |
+| Symbiotyc RemoteView | Production MCP Worker responds; 4 tools advertised | Public GitHub-hosted Ubuntu smoke run [46987223008](https://github.com/SYMBIOTYC/CLOUD/actions/runs/46987223008). Deployed Worker: `0.1.12`; repository source: `0.1.17`; private Plugin Creator package: `0.1.21`. The annotation update is source/package verified, not yet deployed. |
 | Symbiotyc Browser | Public MCP Worker responds; 8 tools advertised | Same smoke run. Worker health version: `0.9.7`. It is stateless, HTTP/WASM and public-host scoped—not a persistent authenticated Chromium browser. |
 | BrowserAct CLI | Installation and core skill retrieval passed | Public runner [46987049121](https://github.com/SYMBIOTYC/CLOUD/actions/runs/46987049121) installed `uv`, Python 3.12 and `browser-act-cli`, then passed `browser-act --version` and `browser-act get-skills core --skill-version 2.0.2`. The runner was ephemeral; this does not install BrowserAct on a user's device or prove an authenticated browser session. |
 | NVIDIA Agent Skills | Official catalog and discovery route verified | [NVIDIA Skills catalog](https://github.com/NVIDIA/skills) and [official documentation](https://docs.nvidia.com/skills). No CUDA/NIM/NeMo product runtime or GPU is assumed present. |
@@ -34,7 +34,20 @@ The live Worker advertised these four tools in the public smoke test:
 
 The Worker requires a paired local agent for computer operations. Pairing is an explicit security boundary: a code is single-use and short-lived, and the session token must remain private. A healthy MCP endpoint is not evidence that a device is paired or online. Do not report a device as online without a recent `remote_status` heartbeat.
 
-The plugin package version and Worker version are independent: the private RemoteView plugin was cataloged as `0.1.14`, while the live Worker health response reported `0.1.12`.
+### MCP tool safety annotations
+
+The repository source and private Plugin Creator package now expose wire-visible `ToolAnnotations` in `tools/list`:
+
+| Tool | readOnlyHint | destructiveHint | idempotentHint | openWorldHint |
+|---|---:|---:|---:|---:|
+| `remote_pair` | false | false | false | false |
+| `remote_status` | true | false | true | false |
+| `remote_execute` | false | true | false | true |
+| `remote_job_result` | true | false | true | false |
+
+`remote_execute` is classified by its strongest reachable operation because the same tool can write files, execute commands and invoke browser tasks. These annotations are protocol hints, not authorization controls; the server must continue enforcing pairing, session validation, allowed paths, command policy and browser approvals. See the [MCP ToolAnnotations contract](https://modelcontextprotocol.io/specification/2025-03-26/server/tools#toolannotations).
+
+The plugin package version and Worker version are independent: the private RemoteView plugin is `0.1.21`, the repository Worker source is `0.1.17`, and the live production Worker remains `0.1.12`. The source/package annotation update is not live until a separately reviewed production release succeeds.
 
 ## Symbiotyc Browser
 
