@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /CLOUD/
+
+Sitemap: https://symbiotyc.github.io/CLOUD/sitemap.xml

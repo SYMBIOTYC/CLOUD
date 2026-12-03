@@ -24,6 +24,10 @@ const config = {
           editUrl: 'https://github.com/SYMBIOTYC/CLOUD/tree/main/'
         },
         blog: false,
+        sitemap: {
+          changefreq: 'weekly',
+          priority: 0.5
+        },
         theme: {
           customCss: require.resolve('./src/css/custom.css')
         }
@@ -44,6 +48,18 @@ const config = {
     ]
   ],
   themeConfig: {
+    metadata: [
+      {name: 'description', content: 'Public, searchable reference for Symbiotyc Cloud API contracts, agent roles, platform components, architecture and evidence status.'},
+      {name: 'keywords', content: 'Symbiotyc Cloud, API catalog, agent catalog, platform architecture, compute control plane, MCP, public API contracts'},
+      {property: 'og:type', content: 'website'},
+      {property: 'og:site_name', content: 'Symbiotyc Cloud'},
+      {property: 'og:title', content: 'Symbiotyc Cloud API Wiki'},
+      {property: 'og:description', content: 'Searchable public catalog of Symbiotyc Cloud interfaces, agents, components and architectural relationships.'},
+      {property: 'og:url', content: 'https://symbiotyc.github.io/CLOUD/'},
+      {name: 'twitter:card', content: 'summary'},
+      {name: 'twitter:title', content: 'Symbiotyc Cloud API Wiki'},
+      {name: 'twitter:description', content: 'Searchable public catalog of Symbiotyc Cloud interfaces, agents, components and architecture.'}
+    ],
     navbar: {
       title: 'Symbiotyc Cloud API',
       items: [

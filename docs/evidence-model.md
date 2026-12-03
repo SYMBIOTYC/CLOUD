@@ -1,5 +1,6 @@
 ---
 title: Evidence and Status Model
+description: Learn how Symbiotyc Cloud distinguishes proposed, observed, configured, deployed, healthy and end-to-end verified platform states.
 ---
 
 # Evidence and Status Model

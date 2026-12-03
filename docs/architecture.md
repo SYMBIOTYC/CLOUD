@@ -1,5 +1,6 @@
 ---
 title: Platform Architecture
+description: Understand the Symbiotyc Cloud logical planes, platform responsibilities and implementation maturity across control, execution and knowledge.
 ---
 
 # Symbiotyc Cloud Platform Architecture

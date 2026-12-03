@@ -1,5 +1,6 @@
 ---
 title: Agent Catalog
+description: Explore Symbiotyc Cloud agent roles, responsibilities, maturity and capability boundaries, distinguishing proposed agents from deployed services.
 ---
 
 # Symbiotyc Cloud Agent Catalog

@@ -2,7 +2,7 @@
 
 Public, searchable API and agent catalog for the Symbiotyc Cloud Platform.
 
-The canonical operational inventory and private implementation notes remain in [private Cloud Wiki] (private Cloud Wiki; access-controlled). This public repository contains only intentionally publishable contracts and architecture summaries.
+The canonical operational inventory and private implementation notes remain in the access-controlled private Cloud Wiki. This public repository contains only intentionally publishable contracts and architecture summaries.
 
 The documentation site is built with Docusaurus and published through GitHub Pages.
 
@@ -32,7 +32,7 @@ These files are intended for fast agent lookup. Catalogs are descriptive metadat
 
 ### Canonical Documentation
 - [Public API Wiki](https://github.com/SYMBIOTYC/CLOUD)
-- [Public Site](https://symbiotyc.github.io/CLOUD/) — target URL; live publication not verified — target URL; live publication not verified
+- [Public Site](https://symbiotyc.github.io/CLOUD/) — target URL; live publication not independently verified
 
 ### Component Documentation
 - Sector: Public API Wiki / API Catalog

@@ -1,6 +1,7 @@
 ---
 title: Symbiotyc Cloud API Wiki
 slug: /
+description: Searchable public reference for Symbiotyc Cloud APIs, agent roles, platform components, architecture and evidence states.
 ---
 
 # Symbiotyc Cloud API Wiki

@@ -8,7 +8,8 @@
     "build": "docusaurus build",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
-    "validate:catalogs": "node scripts/validate-catalogs.mjs"
+    "validate:catalogs": "node scripts/validate-catalogs.mjs",
+    "test:seo": "node --test tests/seo-metadata.test.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

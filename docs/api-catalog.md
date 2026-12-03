@@ -1,5 +1,6 @@
 ---
 title: API Catalog
+description: Browse source-observed Symbiotyc Cloud API routes, methods, side effects and evidence maturity without assuming unverified production availability.
 ---
 
 # Symbiotyc Cloud API Catalog
