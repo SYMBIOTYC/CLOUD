@@ -1,5 +1,6 @@
 ---
 title: Publication Status
+description: Review the deployment evidence and independent reachability checks for the Symbiotyc Cloud API Wiki.
 ---
 
 # Publication and Reachability Status
