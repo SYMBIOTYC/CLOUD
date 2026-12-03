@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFile(new URL(path, root), "utf8");
@@ -21,24 +23,30 @@ test("default page metadata includes description, Open Graph and Twitter summary
   assert.match(config, /content:\s*'summary'/);
 });
 
-test("homepage and key catalog pages have unique search descriptions", async () => {
-  const paths = [
-    "docs/index.md",
-    "docs/api-catalog.md",
-    "docs/agent-catalog.md",
-    "docs/component-catalog.md",
-    "docs/relationship-map.md",
-    "docs/architecture.md",
-    "docs/evidence-model.md"
-  ];
-  const descriptions = [];
-  for (const path of paths) {
-    const content = await read(path);
-    const match = content.match(/^description:\s*(.+)$/m);
-    assert.ok(match, path + " must define a page description");
-    descriptions.push(match[1].trim());
+test("every documentation page has a unique search description", async () => {
+  const docsRoot = fileURLToPath(new URL("../docs/", import.meta.url));
+  async function markdownFiles(directory) {
+    const entries = await readdir(directory, { withFileTypes: true });
+    const nested = await Promise.all(entries.map(async entry => {
+      const path = join(directory, entry.name);
+      if (entry.isDirectory()) return markdownFiles(path);
+      return entry.isFile() && /\\.(md|mdx)$/.test(entry.name) ? [path] : [];
+    }));
+    return nested.flat().sort();
   }
-  assert.equal(new Set(descriptions).size, descriptions.length, "page descriptions must be unique");
+
+  const files = await markdownFiles(docsRoot);
+  assert.ok(files.length > 0, "docs directory must contain Markdown pages");
+  const descriptions = [];
+  for (const path of files) {
+    const content = await readFile(path, "utf8");
+    const frontmatter = content.match(/^---\\s*\\n([\\s\\S]*?)\\n---(?:\\s*\\n|$)/);
+    assert.ok(frontmatter, path + " must have frontmatter");
+    const description = frontmatter[1].match(/^description:\\s*(.+)$/m)?.[1]?.trim();
+    assert.ok(description, path + " must define a search description");
+    descriptions.push(description);
+  }
+  assert.equal(new Set(descriptions).size, descriptions.length, "all documentation page descriptions must be unique");
 });
 
 test("robots.txt permits public documentation crawling and declares the project sitemap", async () => {
