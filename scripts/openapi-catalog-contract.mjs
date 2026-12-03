@@ -22,6 +22,9 @@ export function validateOpenApiCatalog(apis, openapi, publicTexts = []) {
     return ['OpenAPI document must contain a paths object'];
   }
   if (!Array.isArray(apis)) return ['API catalog entries must be an array'];
+  if (openapi.openapi !== '3.1.0') errors.push('OpenAPI version must be 3.1.0');
+
+  const operationIds = new Set();
 
   for (const api of apis) {
     const method = String(api.method || '').toUpperCase();
@@ -38,6 +41,19 @@ export function validateOpenApiCatalog(apis, openapi, publicTexts = []) {
     for (const [method, operation] of Object.entries(pathItem || {})) {
       if (!METHODS.has(method.toLowerCase())) continue;
       const key = `${method.toUpperCase()} ${path}`;
+      const operationId = operation.operationId;
+      if (!operationId) errors.push(`Missing operationId: ${key}`);
+      else if (operationIds.has(operationId)) errors.push(`Duplicate operationId: ${operationId}`);
+      else operationIds.add(operationId);
+      if (!operation.responses || typeof operation.responses !== 'object' || Object.keys(operation.responses).length === 0) {
+        errors.push(`Missing responses: ${key}`);
+      } else {
+        for (const [code, response] of Object.entries(operation.responses)) {
+          if (!response || typeof response.description !== 'string' || !response.description.trim()) {
+            errors.push(`Missing response description: ${key} ${code}`);
+          }
+        }
+      }
       if (openapiRoutes.has(key)) errors.push(`Duplicate OpenAPI operation: ${key}`);
       openapiRoutes.set(key, operation || {});
     }
@@ -56,6 +72,19 @@ export function validateOpenApiCatalog(apis, openapi, publicTexts = []) {
     if (operation['x-symbiotyc-auth'] !== expectedAuth) errors.push(`Auth mismatch: ${key}`);
     if (api.side_effect === 'preview_only' && operation['x-symbiotyc-side-effect'] !== 'preview-only') {
       errors.push(`side-effect mismatch: ${key}`);
+    }
+    if ((api.request_schema === 'unknown' || api.response_schema === 'unknown') && operation['x-symbiotyc-schema-status'] !== 'unverified') {
+      errors.push(`Schema verification status mismatch: ${key}`);
+    }
+    if (api.request_schema === 'unknown' && api.method === 'POST' && !operation.requestBody) {
+      errors.push(`Unknown request schema must retain a requestBody placeholder: ${key}`);
+    }
+    if (api.response_schema === 'unknown') {
+      const successResponses = Object.entries(operation.responses || {}).filter(([code]) => /^2\\d\\d$/.test(code));
+      if (!successResponses.length || successResponses.some(([, response]) => {
+        const schema = response?.content?.['application/json']?.schema;
+        return !schema || schema.type !== 'object' || schema.additionalProperties !== true;
+      })) errors.push(`Unknown response schema must remain explicitly permissive: ${key}`);
     }
   }
 
