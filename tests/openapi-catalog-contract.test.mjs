@@ -9,8 +9,8 @@ const catalog = [
 const openapi = {
   openapi: '3.1.0',
   paths: {
-    '/v1/items': { get: { 'x-symbiotyc-evidence': 'source-observed', 'x-symbiotyc-auth': 'protected-auth-pending' } },
-    '/v1/preview': { post: { 'x-symbiotyc-evidence': 'source-observed', 'x-symbiotyc-auth': 'protected-auth-pending', 'x-symbiotyc-side-effect': 'preview-only' } }
+    '/v1/items': { get: { operationId: 'listItems', 'x-symbiotyc-evidence': 'source-observed', 'x-symbiotyc-auth': 'protected-auth-pending', 'x-symbiotyc-schema-status': 'unverified', responses: { '200': { description: 'Unknown response shape', content: { 'application/json': { schema: { type: 'object', additionalProperties: true } } } } } } },
+    '/v1/preview': { post: { operationId: 'previewItems', 'x-symbiotyc-evidence': 'source-observed', 'x-symbiotyc-auth': 'protected-auth-pending', 'x-symbiotyc-side-effect': 'preview-only', 'x-symbiotyc-schema-status': 'unverified', requestBody: { content: { 'application/json': { schema: { type: 'object', additionalProperties: true } } } }, responses: { '200': { description: 'Unknown response shape', content: { 'application/json': { schema: { type: 'object', additionalProperties: true } } } } } } }
   }
 };
 
@@ -42,4 +42,22 @@ test('rejects likely credentials and private network endpoints in public content
   assert.ok(errors.some((error) => error.includes('private network address')));
   const hostErrors = validateOpenApiCatalog(catalog, openapi, ['https://control.internal/v1']);
   assert.ok(hostErrors.some((error) => error.includes('private hostname')));
+});
+
+test('rejects duplicate operation IDs and missing response contracts', () => {
+  const broken = structuredClone(openapi);
+  broken.paths['/v1/preview'].post.operationId = 'listItems';
+  broken.paths['/v1/items'].get.responses = {};
+  const errors = validateOpenApiCatalog(catalog, broken, []);
+  assert.ok(errors.some((error) => error.includes('Duplicate operationId: listItems')));
+  assert.ok(errors.some((error) => error.includes('Missing responses: GET /v1/items')));
+});
+
+test('rejects unknown schemas presented as verified or restrictive contracts', () => {
+  const broken = structuredClone(openapi);
+  delete broken.paths['/v1/preview'].post['x-symbiotyc-schema-status'];
+  broken.paths['/v1/items'].get.responses['200'].content['application/json'].schema.additionalProperties = false;
+  const errors = validateOpenApiCatalog(catalog, broken, []);
+  assert.ok(errors.some((error) => error.includes('Schema verification status mismatch: POST /v1/preview')));
+  assert.ok(errors.some((error) => error.includes('Unknown response schema must remain explicitly permissive: GET /v1/items')));
 });
