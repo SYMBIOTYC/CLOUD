@@ -11,6 +11,7 @@ const PRIVATE_IP_PATTERNS = [
   /\b192\.168(?:\.\d{1,3}){2}\b/,
   /\b172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2}\b/
 ];
+const PRIVATE_HOST_PATTERN = /\\b(?:localhost|[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.(?:internal|local|corp|lan))\\b/i;
 
 export function validateOpenApiCatalog(apis, openapi, publicTexts = []) {
   const errors = [];
