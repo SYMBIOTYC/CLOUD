@@ -1,0 +1,70 @@
+const METHODS = new Set(['get', 'post', 'put', 'patch', 'delete', 'head', 'options', 'trace']);
+const SECRET_PATTERNS = [
+  /\bgh[pousr]_[A-Za-z0-9]{20,}\b/i,
+  /\bsk-[A-Za-z0-9_-]{20,}\b/,
+  /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
+  /\bAKIA[0-9A-Z]{16}\b/,
+  /\bBearer\s+[A-Za-z0-9._~+/-]{24,}/i
+];
+const PRIVATE_IP_PATTERNS = [
+  /\b10(?:\.\d{1,3}){3}\b/,
+  /\b192\.168(?:\.\d{1,3}){2}\b/,
+  /\b172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2}\b/
+];
+
+export function validateOpenApiCatalog(apis, openapi, publicTexts = []) {
+  const errors = [];
+  const catalogRoutes = new Map();
+  const openapiRoutes = new Map();
+
+  if (!openapi || typeof openapi !== 'object' || !openapi.paths || typeof openapi.paths !== 'object') {
+    return ['OpenAPI document must contain a paths object'];
+  }
+  if (!Array.isArray(apis)) return ['API catalog entries must be an array'];
+
+  for (const api of apis) {
+    const method = String(api.method || '').toUpperCase();
+    const key = `${method} ${api.path}`;
+    if (!METHODS.has(method.toLowerCase()) || !api.path) {
+      errors.push(`Invalid catalog route: ${api.id || '(unknown)'}`);
+      continue;
+    }
+    if (catalogRoutes.has(key)) errors.push(`Duplicate catalog route: ${key}`);
+    catalogRoutes.set(key, api);
+  }
+
+  for (const [path, pathItem] of Object.entries(openapi.paths)) {
+    for (const [method, operation] of Object.entries(pathItem || {})) {
+      if (!METHODS.has(method.toLowerCase())) continue;
+      const key = `${method.toUpperCase()} ${path}`;
+      if (openapiRoutes.has(key)) errors.push(`Duplicate OpenAPI operation: ${key}`);
+      openapiRoutes.set(key, operation || {});
+    }
+  }
+
+  for (const [key, api] of catalogRoutes) {
+    const operation = openapiRoutes.get(key);
+    if (!operation) {
+      errors.push(`Missing OpenAPI operation: ${key}`);
+      continue;
+    }
+    if (api.status === 'source_observed' && operation['x-symbiotyc-evidence'] !== 'source-observed') {
+      errors.push(`Evidence status mismatch: ${key}`);
+    }
+    const expectedAuth = String(api.auth || '').replaceAll('_', '-');
+    if (operation['x-symbiotyc-auth'] !== expectedAuth) errors.push(`Auth mismatch: ${key}`);
+    if (api.side_effect === 'preview_only' && operation['x-symbiotyc-side-effect'] !== 'preview-only') {
+      errors.push(`side-effect mismatch: ${key}`);
+    }
+  }
+
+  for (const key of openapiRoutes.keys()) {
+    if (!catalogRoutes.has(key)) errors.push(`Missing catalog entry: ${key}`);
+  }
+
+  const text = publicTexts.join('\n');
+  if (SECRET_PATTERNS.some((pattern) => pattern.test(text))) errors.push('Public export contains a possible credential');
+  if (PRIVATE_IP_PATTERNS.some((pattern) => pattern.test(text))) errors.push('Public export contains a private network address');
+
+  return errors;
+}

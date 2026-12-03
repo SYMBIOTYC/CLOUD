@@ -9,7 +9,9 @@
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
     "validate:catalogs": "node scripts/validate-catalogs.mjs",
-    "test:seo": "node --test tests/seo-metadata.test.mjs"
+    "test:seo": "node --test tests/seo-metadata.test.mjs",
+    "validate:openapi": "node scripts/validate-openapi.mjs",
+    "test:contracts": "node --test tests/openapi-catalog-contract.test.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
