@@ -25,8 +25,11 @@ The documentation uses Docusaurus 3.10.2 and local search plugin 0.55.3. Node.js
 - `catalog/relations.yaml`
 - `catalog/platform-parameters.yaml`
 - `openapi/symbiotyc-cloud-observed.openapi.yaml`
+- `contracts/cloud-event-envelope.v1.schema.json` — published Cloud Event Fabric v1 envelope; no event endpoint is enabled yet.
 
 These files are intended for fast agent lookup. Catalogs are descriptive metadata, not authorization grants. Source-observed routes are not necessarily publicly reachable APIs.
+
+- [Cloud Event Fabric v1](docs/cloud-event-fabric-v1.md) — bidirectional event contract, idempotency and security requirements. The schema is published; ingress/read transport is not deployed.
 
 ## SYMBIOTYC Cloud — Documentation & Integration
 

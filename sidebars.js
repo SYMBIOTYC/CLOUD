@@ -2,6 +2,7 @@ module.exports = {
   docs: [
     'index',
     'architecture',
+    'cloud-event-fabric-v1',
     'agent-runtime-integrations',
     {
       type: 'category',
