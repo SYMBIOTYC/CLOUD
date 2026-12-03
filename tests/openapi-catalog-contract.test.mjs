@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { validateOpenApiCatalog } from '../scripts/openapi-catalog-contract.mjs';
 
 const catalog = [
-  { id: 'api.read', method: 'GET', path: '/v1/items', status: 'source_observed', auth: 'protected_auth_pending', side_effect: 'read' },
-  { id: 'api.preview', method: 'POST', path: '/v1/preview', status: 'source_observed', auth: 'protected_auth_pending', side_effect: 'preview_only' }
+  { id: 'api.read', method: 'GET', path: '/v1/items', status: 'source_observed', auth: 'protected_auth_pending', side_effect: 'read', request_schema: 'unknown', response_schema: 'unknown' },
+  { id: 'api.preview', method: 'POST', path: '/v1/preview', status: 'source_observed', auth: 'protected_auth_pending', side_effect: 'preview_only', request_schema: 'unknown', response_schema: 'unknown' }
 ];
 const openapi = {
   openapi: '3.1.0',
