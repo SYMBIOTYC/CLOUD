@@ -1,5 +1,6 @@
 ---
 title: Contributing and Catalog Updates
+description: Learn the evidence, security and validation requirements for contributing public-safe Symbiotyc Cloud catalog and documentation updates.
 ---
 
 # Contributing

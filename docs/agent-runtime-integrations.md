@@ -1,5 +1,6 @@
 ---
 title: Agent Runtime Integrations
+description: Compare Symbiotyc RemoteView, Symbiotyc Browser, BrowserAct, NVIDIA Agent Skills and WebMCP using verified runtime evidence and explicit security boundaries.
 ---
 
 # Agent Runtime Integrations

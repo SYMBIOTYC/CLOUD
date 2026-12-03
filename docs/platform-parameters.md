@@ -1,5 +1,6 @@
 ---
 title: Platform Parameters
+description: Reference the Docusaurus, local search, Node.js and OpenAPI parameters that define the Symbiotyc Cloud documentation toolchain.
 ---
 
 # Public Documentation Platform Parameters
