@@ -25,6 +25,7 @@ paths:
       description: Source-observed route. Live authenticated behavior and response schema are unverified.
       x-symbiotyc-evidence: source-observed
       x-symbiotyc-auth: protected-auth-pending
+      x-symbiotyc-schema-status: unverified
       responses:
         '200':
           description: Response shape not yet verified.
@@ -41,6 +42,7 @@ paths:
       description: Source-observed route. Live authenticated behavior and response schema are unverified.
       x-symbiotyc-evidence: source-observed
       x-symbiotyc-auth: protected-auth-pending
+      x-symbiotyc-schema-status: unverified
       responses:
         '200':
           description: Response shape not yet verified.
@@ -57,6 +59,7 @@ paths:
       description: Source-observed route. Live authenticated behavior and response schema are unverified.
       x-symbiotyc-evidence: source-observed
       x-symbiotyc-auth: protected-auth-pending
+      x-symbiotyc-schema-status: unverified
       responses:
         '200':
           description: Response shape not yet verified.
@@ -73,6 +76,7 @@ paths:
       description: Source-observed route. Live authenticated behavior and response schema are unverified.
       x-symbiotyc-evidence: source-observed
       x-symbiotyc-auth: protected-auth-pending
+      x-symbiotyc-schema-status: unverified
       responses:
         '200':
           description: Response shape not yet verified.
@@ -89,6 +93,7 @@ paths:
       description: Source-observed route. Live authenticated behavior and response schema are unverified.
       x-symbiotyc-evidence: source-observed
       x-symbiotyc-auth: protected-auth-pending
+      x-symbiotyc-schema-status: unverified
       responses:
         '200':
           description: Response shape not yet verified.
@@ -105,6 +110,7 @@ paths:
       description: Source-observed preview route. This does not reserve capacity or dispatch work; request and response schemas are unverified.
       x-symbiotyc-evidence: source-observed
       x-symbiotyc-auth: protected-auth-pending
+      x-symbiotyc-schema-status: unverified
       x-symbiotyc-side-effect: preview-only
       requestBody:
         required: true
@@ -129,6 +135,7 @@ paths:
       description: Source-observed preview route. This does not execute failover; request and response schemas are unverified.
       x-symbiotyc-evidence: source-observed
       x-symbiotyc-auth: protected-auth-pending
+      x-symbiotyc-schema-status: unverified
       x-symbiotyc-side-effect: preview-only
       requestBody:
         required: true
