@@ -28,6 +28,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Validate machine-readable catalogs
         run: npm run validate:catalogs
+      - name: Run contract and security tests
+        run: npm run test:contracts
       - name: Test SEO metadata and crawlability
         run: npm run test:seo
       - name: Build documentation
