@@ -28,6 +28,10 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Validate machine-readable catalogs
         run: npm run validate:catalogs
+      - name: Validate OpenAPI against public API catalog and redaction gate
+        run: npm run validate:openapi
+      - name: Test OpenAPI contract validator
+        run: npm run test:contracts
       - name: Test SEO metadata and crawlability
         run: npm run test:seo
       - name: Build documentation
