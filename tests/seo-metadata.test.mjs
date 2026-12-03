@@ -30,7 +30,7 @@ test("every documentation page has a unique search description", async () => {
     const nested = await Promise.all(entries.map(async entry => {
       const path = join(directory, entry.name);
       if (entry.isDirectory()) return markdownFiles(path);
-      return entry.isFile() && /\\.(md|mdx)$/.test(entry.name) ? [path] : [];
+      return entry.isFile() && /\.(md|mdx)$/.test(entry.name) ? [path] : [];
     }));
     return nested.flat().sort();
   }
@@ -40,9 +40,9 @@ test("every documentation page has a unique search description", async () => {
   const descriptions = [];
   for (const path of files) {
     const content = await readFile(path, "utf8");
-    const frontmatter = content.match(/^---\\s*\\n([\\s\\S]*?)\\n---(?:\\s*\\n|$)/);
+    const frontmatter = content.match(/^---\s*\n([\s\\S]*?)\n---(?:\s*\n|$)/);
     assert.ok(frontmatter, path + " must have frontmatter");
-    const description = frontmatter[1].match(/^description:\\s*(.+)$/m)?.[1]?.trim();
+    const description = frontmatter[1].match(/^description:\s*(.+)$/m)?.[1]?.trim();
     assert.ok(description, path + " must define a search description");
     descriptions.push(description);
   }
