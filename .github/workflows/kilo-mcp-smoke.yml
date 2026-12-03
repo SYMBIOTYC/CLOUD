@@ -100,11 +100,3 @@ jobs:
             inference: "not-invoked"
           }));
           NODE
-            status: "PASS",
-            health: "ok",
-            protocol: initialize.result.protocolVersion,
-            tool: tool.name,
-            model: result.model,
-            cost_microdollars: result.cost_microdollars,
-            cost_verification: result.cost_verification
-          }));
