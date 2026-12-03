@@ -1,5 +1,6 @@
 ---
 title: Relationship Map
+description: Explore typed relationships between Symbiotyc Cloud platform sectors, repositories and services, with explicit evidence states.
 ---
 
 # Symbiotyc Cloud Relationship Map
