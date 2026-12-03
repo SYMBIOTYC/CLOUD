@@ -1,5 +1,6 @@
 ---
 title: Component Catalog
+description: Review public-safe Symbiotyc Cloud platform components, their source repositories, maturity and verification boundaries.
 ---
 
 # Public Component Catalog
