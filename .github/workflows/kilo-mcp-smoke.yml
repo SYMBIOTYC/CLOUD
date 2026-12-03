@@ -19,7 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Verify public health and Streamable HTTP MCP inference
+      - uses: actions/checkout@v6
+      - name: Test public smoke does not invoke unauthenticated inference
+        run: node --test tests/kilo-mcp-smoke-workflow.test.mjs
+      - name: Verify public health and Streamable HTTP MCP tool discovery
         shell: bash
         run: |
           set -euo pipefail
@@ -88,33 +91,15 @@ jobs:
           assert.ok(tool, "kilo_free_infer was not advertised");
           assert.ok(tool.inputSchema?.required?.includes("prompt"));
 
-          const called = await readJson("/mcp", {
-            method: "POST",
-            headers: { "MCP-Protocol-Version": protocolVersion },
-            body: JSON.stringify({
-              jsonrpc: "2.0",
-              id: 3,
-              method: "tools/call",
-              params: {
-                name: "kilo_free_infer",
-                arguments: { prompt: "Reply with exactly KILO_MCP_SMOKE_OK.", max_tokens: 32 }
-              }
-            })
-          });
-          const text = called.result?.content?.find(item => item.type === "text")?.text;
-          assert.equal(typeof text, "string", "MCP tool returned no text content");
-          const result = JSON.parse(text);
-          assert.equal(result.ok, true, "Inference was not accepted");
-          assert.equal(result.model, "kilo-auto/free");
-          assert.equal(result.cost_microdollars, 0);
-          assert.ok(
-            result.cost_verification === "usage.cost_microdollars" ||
-            result.cost_verification === "usage.cost+cost_details",
-            "Zero-cost evidence was not identified"
-          );
-          assert.match(result.reply, /KILO_MCP_SMOKE_OK/);
-
+          // This public workflow is deliberately read-only: inference is intentionally not invoked.
           console.log(JSON.stringify({
+            status: "PASS",
+            health: "ok",
+            protocol: initialize.result.protocolVersion,
+            tools: listed.result.tools.map(item => item.name),
+            inference: "not-invoked"
+          }));
+          NODE
             status: "PASS",
             health: "ok",
             protocol: initialize.result.protocolVersion,
@@ -123,4 +108,3 @@ jobs:
             cost_microdollars: result.cost_microdollars,
             cost_verification: result.cost_verification
           }));
-          NODE
