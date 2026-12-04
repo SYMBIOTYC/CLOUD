@@ -1,5 +1,6 @@
 ---
 title: Cloud Event Fabric v1
+description: Versioned event envelope, append-only ledger semantics, scoped access controls and deployment readiness for Symbiotyc Cloud.
 ---
 
 # Cloud Event Fabric v1
