@@ -151,7 +151,7 @@ def main():
         events = audit.get("events", [])
         required = {
             ("enrollment.approve", "allow"),
-            ("acl.set", "allow"),
+            ("acl.set", "deny"),
             ("acl.check", "deny"),
             ("heartbeat.accepted", "allow"),
             ("job.enqueue", "allow"),
