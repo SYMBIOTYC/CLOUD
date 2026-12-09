@@ -67,3 +67,30 @@ entries:
     auth: protected_auth_pending
     request_schema: unknown
     response_schema: unknown
+
+mcp_surfaces:
+  - id: api.amphetamin.mcp
+    service: AMPHETAMIN MCP
+    method: POST
+    path: /mcp
+    auth: Cloudflare Access Managed OAuth / DCR
+    side_effect: read_only
+    status: deployed_worker_and_bindings_observed_authenticated_roundtrip_unverified
+    operations: [group.health, compute_capabilities, compute_get_job]
+    notes: No submit, cancel, dispatch or shell operation is exposed; authenticated external MCP invocation has not been verified.
+  - id: api.remoteview.production.mcp
+    service: RemoteView production MCP
+    method: POST
+    path: /mcp
+    auth: RemoteView session and agent credentials behind secure ingress
+    side_effect: operation_scoped
+    status: deployed_edge_smoke_passed_authenticated_tools_and_device_e2e_pending
+    notes: Public edge health and anonymous rejection were verified; authenticated tools/list, iMac pairing, fresh heartbeat and system_info remain unverified.
+  - id: api.remoteview.oauth.staging.mcp
+    service: RemoteView OAuth staging MCP
+    method: POST
+    path: /mcp
+    auth: Cloudflare Access Managed OAuth JWT
+    side_effect: operation_scoped
+    status: configured_external_oauth_and_authenticated_mcp_e2e_unverified
+    notes: Staging OAuth configuration and upstream binding are recorded; external authorization, JWT regression matrix and authenticated MCP roundtrip remain unverified.
