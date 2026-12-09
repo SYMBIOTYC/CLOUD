@@ -16,6 +16,8 @@ A public, searchable catalog of Symbiotyc Cloud platform interfaces, agent roles
 
 ## Start here
 
+- [Provider resource inventory](./component-catalog#provider-resource-inventory-snapshot--2026-12-09) — sanitized Cloudflare resource counts with health and ownership boundaries.
+
 - [API Catalog](./api-catalog) — route inventory and contract maturity.
 - [Agent Catalog](./agent-catalog) — agent roles, capabilities, and authorization boundaries.
 - [Component Catalog](./component-catalog) — public platform building blocks and implementation status.
