@@ -1,6 +1,6 @@
 schema_version: "1.0"
 catalog: "Symbiotyc Cloud API Catalog"
-snapshot_date: "2026-12-02"
+snapshot_date: "2026-12-09"
 base_url: null
 base_url_status: "not_verified_public"
 entries:
@@ -67,3 +67,21 @@ entries:
     auth: protected_auth_pending
     request_schema: unknown
     response_schema: unknown
+  - id: api.amphetamin.mcp
+    sector: integration
+    method: POST
+    path: /mcp
+    protocol: "MCP Streamable HTTP / JSON-RPC"
+    side_effect: read
+    status: deployed_unverified
+    auth: cloudflare_access_managed_oauth
+    request_schema: unknown
+    response_schema: unknown
+    rate_limit: unknown
+    idempotency: not_applicable_read_only
+    source: "Sanitized provider inventory and read-only tool contract, 2026-12-09"
+    tools:
+      - group.health
+      - compute_capabilities
+      - compute_get_job
+    notes: "Worker deployment and internal bindings are observed. Authenticated external OAuth handshake, live initialize/tools/list, request schemas and public reachability remain unverified. No compute dispatch, submit or cancel operation is documented."

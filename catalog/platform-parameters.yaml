@@ -1,6 +1,6 @@
 schema_version: "1.0"
 catalog: "Symbiotyc Cloud Public Platform Parameters"
-snapshot_date: "2026-12-02"
+snapshot_date: "2026-12-09"
 parameters:
   - id: docs.engine.docusaurus
     sector: documentation
@@ -30,3 +30,118 @@ parameters:
     value_type: semver
     status: used_for_partial_route_inventory
     source: https://spec.openapis.org/oas/v3.1.0
+  - id: cloudflare.profiles.count
+    sector: cloud-runtime
+    name: Separately scoped linked Cloudflare profiles
+    value: 2
+    value_type: integer
+    unit: profiles
+    status: observed
+    source: "Sanitized provider inventory snapshot, 2026-12-09"
+    notes: "Profiles remain separate scopes; this count does not infer shared ownership, billing scope or legal entity."
+  - id: cloudflare.resources.total_count
+    sector: cloud-runtime
+    name: Aggregate Cloudflare resource count
+    value: 69
+    value_type: integer
+    unit: resources
+    status: derived
+    source: "Sum of provider-observed resource-family counts, 2026-12-09"
+    notes: "36 Workers + 10 D1 + 17 KV + 4 Queues + 2 Durable Object namespaces. This is not a product or production-service count."
+  - id: cloudflare.workers.count
+    sector: cloud-runtime
+    name: Worker scripts
+    value: 36
+    value_type: integer
+    unit: scripts
+    status: observed
+    source: "Sanitized provider inventory snapshot, 2026-12-09"
+    notes: "23 in one profile and 13 in a separately scoped profile; deployment records are not health proof."
+  - id: cloudflare.d1.count
+    sector: data
+    name: D1 databases
+    value: 10
+    value_type: integer
+    unit: databases
+    status: observed
+    source: "Sanitized provider inventory snapshot, 2026-12-09"
+    notes: "All ten observed in one profile; schema/migration completeness is tracked separately."
+  - id: cloudflare.kv.count
+    sector: storage
+    name: Workers KV namespaces
+    value: 17
+    value_type: integer
+    unit: namespaces
+    status: observed
+    source: "Sanitized provider inventory snapshot, 2026-12-09"
+    notes: "Nine in one profile and eight in a separately scoped profile; KV values were not read."
+  - id: cloudflare.queues.count
+    sector: messaging
+    name: Queues
+    value: 4
+    value_type: integer
+    unit: queues
+    status: observed
+    source: "Sanitized provider inventory snapshot, 2026-12-09"
+    notes: "All four observed in one profile; producer/consumer evidence is recorded separately."
+  - id: cloudflare.durable_objects.count
+    sector: state
+    name: Durable Object namespaces
+    value: 2
+    value_type: integer
+    unit: namespaces
+    status: observed
+    source: "Sanitized provider inventory snapshot, 2026-12-09"
+    notes: "Namespace metadata and bindings were observed; runtime use is not E2E verified."
+  - id: cloudflare.r2.enabled
+    sector: storage
+    name: R2 enabled
+    value: false
+    value_type: boolean
+    status: observed
+    source: "Sanitized provider inventory snapshot, 2026-12-09"
+    notes: "R2 is not enabled in either observed profile; no R2 buckets are counted."
+  - id: cloudflare.bindings.typed_edge_count
+    sector: platform-topology
+    name: Typed Worker binding edges
+    value: 50
+    value_type: integer
+    unit: edges
+    status: observed
+    source: "Sanitized provider inventory snapshot, 2026-12-09"
+    notes: "Aggregated edge count only; internal resource names and binding topology remain in the access-controlled registry."
+  - id: cloudflare.workers.deployment_coverage
+    sector: cloud-runtime
+    name: Workers with a latest deployment record
+    value: "36/36"
+    value_type: ratio
+    status: observed
+    source: "Sanitized provider inventory snapshot, 2026-12-09"
+    notes: "Deployment-history evidence only; no independent health probes or authenticated E2E checks were performed."
+  - id: cloudflare.workers.latest_traffic_allocation
+    sector: cloud-runtime
+    name: Latest deployment traffic allocation
+    value: "100%"
+    value_type: percentage
+    unit: percent
+    status: observed
+    source: "Sanitized provider inventory snapshot, 2026-12-09"
+    notes: "Each latest deployment routes 100% to one version; allocation is not a health or acceptance result."
+  - id: cloudflare.queues.producer_count
+    sector: messaging
+    name: Queue producers
+    value: 0
+    value_type: integer
+    unit: producers
+    status: observed
+    source: "Sanitized provider inventory snapshot, 2026-12-09"
+    notes: "All four queues report zero producers; event delivery is not established."
+  - id: cloudflare.queues.consumer_count
+    sector: messaging
+    name: Queue consumers
+    value: 1
+    value_type: integer
+    unit: consumers
+    status: observed
+    source: "Sanitized provider inventory snapshot, 2026-12-09"
+    notes: "One consumer is configured across the four observed queues; this does not establish message delivery."
