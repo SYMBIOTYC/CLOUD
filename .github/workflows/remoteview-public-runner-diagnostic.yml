@@ -1,0 +1,27 @@
+name: RemoteView public runner diagnostic
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/remoteview-public-runner-diagnostic.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  public-ubuntu-runner:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify runner allocation and shell execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "RUNNER_NAME=${RUNNER_NAME:-unknown}"
+          echo "RUNNER_OS=${RUNNER_OS:-unknown}"
+          uname -a
+          date -u
+          python3 --version
+          node --version
+          echo "REMOTEVIEW_PUBLIC_RUNNER_READY"
