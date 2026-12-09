@@ -29,6 +29,7 @@ jobs:
           const endpoints = [
             {
               name: "symbiotyc-remoteview",
+              healthName: "symbiotyc-remoteview-secure",
               base: "https://symbiotyc-remoteview-mcp-secure.vladyslavchaplygin.workers.dev",
               requiredTools: ["remote_pair", "remote_status", "remote_execute", "remote_job_result", "remote_job_cancel", "remote_enrollment_session", "remote_enrollment_list", "remote_enrollment_approve"]
             },
@@ -58,7 +59,7 @@ jobs:
           for (const endpoint of endpoints) {
             const health = await jsonRequest(endpoint.base + "/health");
             assert.equal(health.ok, true, `${endpoint.name} health not ok`);
-            assert.equal(health.name, endpoint.name, `${endpoint.name} health identity mismatch`);
+            assert.equal(health.name, endpoint.healthName || endpoint.name, `${endpoint.name} health identity mismatch`);
 
             const initialized = await jsonRequest(endpoint.base + "/mcp", {
               method: "POST",
