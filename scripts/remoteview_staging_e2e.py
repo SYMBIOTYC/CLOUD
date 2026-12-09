@@ -179,6 +179,8 @@ def main():
             try: post("/ci-enrollment-revoke", {}, token)
             except Exception as cleanup_error: print("CLEANUP_WARNING: " + str(cleanup_error), flush=True)
 
+    cleanup = post("/ci-enrollment-cleanup-orphans", {}, token)
+    print("ORPHAN_STAGING_DEVICES_REVOKED=" + str(len(cleanup.get("cleaned", []))))
     print("REMOTEVIEW_STAGING_E2E_PASS")
     print("ASSERTIONS=ed25519_proof,owner_approval,signed_status,acl_deny,heartbeat,system_info,job_lifecycle_audit,fingerprint_revoke,post_revoke_401,audit_revoke")
     return 0
