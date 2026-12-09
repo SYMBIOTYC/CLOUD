@@ -1,0 +1,37 @@
+name: RemoteView isolated staging enrollment E2E
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/remoteview_staging_e2e.py"
+      - ".github/workflows/remoteview-staging-e2e.yml"
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: remoteview-staging-e2e
+  cancel-in-progress: false
+
+jobs:
+  staging-enrollment-e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout public E2E harness
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Ed25519 test dependency
+        run: python -m pip install --disable-pip-version-check cryptography
+      - name: Run full isolated staging enrollment E2E
+        env:
+          REMOTEVIEW_STAGING_URL: https://symbiotyc-remoteview-enrollment-staging-edge.vladyslavchaplygin.workers.dev
+        run: python scripts/remoteview_staging_e2e.py
