@@ -5,8 +5,8 @@ relationships:
   - id: edge.amphetamin.group
     from: component.amphetamin-mcp
     to: component.group
-    type: compute_intent_submission
-    status: provider_binding_observed_runtime_and_dispatch_unverified
+    type: service_binding
+    status: configured_provider_binding_runtime_traffic_unverified
   - id: edge.group.compute-classes
     from: component.group
     to: component.compute-classes
