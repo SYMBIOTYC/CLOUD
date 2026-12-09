@@ -75,7 +75,7 @@ jobs:
                 } })
               });
               const deniedBody = await denied.text();
-              assert.equal(denied.status, 401, `${endpoint.name} must reject unauthenticated MCP requests; received HTTP ${denied.status}: ${deniedBody.slice(0, 300)"}`);
+              assert.equal(denied.status, 401, `${endpoint.name} must reject unauthenticated MCP requests; received HTTP ${denied.status}: ${deniedBody.slice(0, 300)}`);
               const denial = JSON.parse(deniedBody);
               assert.equal(denial.error, "unauthorized");
               results.push({
