@@ -5,22 +5,25 @@ description: Explore typed relationships between Symbiotyc Cloud platform sector
 
 # Symbiotyc Cloud Relationship Map
 
-Relationships are typed, directed edges. A documented architecture edge is not proof of active traffic.
+Relationships are typed, directed edges. A documented architecture edge or configured provider binding is not proof of active traffic.
 
 | Relation ID | From | To | Relation type | Evidence state |
 |---|---|---|---|---|
-| `edge.amphetamin.group` | AMPHETAMIN MCP | GROUP | Compute intent submission | Documented architecture; production dispatch not verified |
-| `edge.group.compute-classes` | GROUP | Compute class repositories | Worker coordination contract | Source/documentation relationship |
+| `edge.amphetamin.group` | AMPHETAMIN MCP | GROUP | Compute intent submission | Provider binding observed 2026-12-09; runtime requests and compute dispatch remain unverified |
+| `edge.group.compute-classes` | GROUP | Compute class repositories | Worker coordination contract | Source/documentation relationship; persistent capacity unverified |
 | `edge.cloud.ecosystem-registry` | CLOUD | Ecosystem Registry | Public catalog reference | Public repository links |
-| `edge.cloud.docs` | CLOUD | GitHub Pages | Static documentation publication | Workflow configured in source; deployment pending |
-| `edge.wiki.public-mirror` | Private Cloud Wiki | Public API Wiki | Sanitized documentation mirror | Policy/architecture only; private data must pass allowlist |
+| `edge.cloud.docs` | CLOUD | GitHub Pages | Static documentation publication | Workflow succeeded 2026-12-09; independent HTTP reachability remains unverified |
+| `edge.cloud.amphetamin-api` | CLOUD | AMPHETAMIN MCP | Public API catalog entry | API surface documented; authenticated external MCP E2E remains unverified |
+
+## Public/private topology boundary
+
+The public relationship map contains curated documentation and architecture edges only. The detailed provider inventory contains 50 typed Worker binding edges; internal resource names and binding topology remain in the access-controlled source registry and are not copied into this public graph.
 
 ## Required edge fields
 
 `relation_id`, `from_component_id`, `to_component_id`, `relation_type`, `mechanism`, `status`, `observed_at`, `source_ref`, `confidence`, `verification_method`.
 
-Never infer a runtime edge from a README link alone. Use provider binding readback, source manifests or authenticated end-to-end evidence, and retain the exact evidence class.
-
+Never infer a runtime edge from a README link alone. Use provider binding read-back, source manifests or authenticated end-to-end evidence, and retain the exact evidence class.
 
 ## Machine-readable relationship catalog
 
