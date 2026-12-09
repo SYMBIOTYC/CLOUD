@@ -77,3 +77,18 @@ components:
     source: sanitized provider inventory snapshot 2026-12-09; private evidence in Cloud Wiki
     status: provider_inventory_observed_runtime_unverified
     count: 2
+  - id: component.remoteview-mcp
+    sector: integration
+    name: Symbiotyc RemoteView MCP
+    source: sanitized provider inventory and public-edge smoke 2026-12-09; private evidence in Cloud Wiki
+    status: deployed_edge_smoke_authenticated_tools_and_device_e2e_pending
+  - id: component.browser-remote-mcp
+    sector: integration
+    name: Symbiotyc Browser Remote MCP
+    source: public-edge protocol smoke 2026-12-09; implementation evidence in Cloud Wiki
+    status: protocol_smoke_passed_tools_list_only_no_host_action_invoked
+  - id: component.remoteview-oauth-staging
+    sector: security
+    name: RemoteView OAuth staging ingress
+    source: sanitized provider inventory and staging configuration audit 2026-12-09; private evidence in Cloud Wiki
+    status: configured_external_oauth_and_authenticated_mcp_e2e_unverified
