@@ -46,8 +46,8 @@ def oidc():
 
 def main():
     token = oidc()
-    health = post("/health") if False else request(BASE + "/health")[1]
-    if health.get("ok") is not True or health.get("name") != "symbiotyc-remoteview-enrollment-staging-proxy":
+    health_status, health = request(BASE + "/health")
+    if health_status != 200 or health.get("ok") is not True or health.get("name") != "symbiotyc-remoteview-enrollment-staging-proxy":
         raise RuntimeError("staging edge health check failed")
 
     private = Ed25519PrivateKey.generate()
@@ -78,6 +78,8 @@ def main():
     if approved.get("ok") is not True or approved.get("approved") is not True or approved.get("online") is not False:
         raise RuntimeError("owner approval failed or returned unexpected state")
     device_id = approved["device_id"]
+    owner_approved = True
+    revoked_ok = False
 
     status_nonce = secrets.token_urlsafe(24)
     status_sig = b64u(private.sign(("symbiotyc.remoteview.enrollment.v1\n" + request_id + "\nstatus\n" + status_nonce).encode()))
@@ -169,9 +171,13 @@ def main():
         audit_after = post("/ci-enrollment-audit", {}, token)
         if not any(e.get("action") == "allowlist.revoke" and e.get("decision") == "allow" for e in audit_after.get("events", [])):
             raise RuntimeError("allowlist revocation missing from durable audit ledger")
+        revoked_ok = True
     finally:
         stop.set()
         thread.join(timeout=5)
+        if "owner_approved" in locals() and owner_approved and not revoked_ok:
+            try: post("/ci-enrollment-revoke", {}, token)
+            except Exception as cleanup_error: print("CLEANUP_WARNING: " + str(cleanup_error), flush=True)
 
     print("REMOTEVIEW_STAGING_E2E_PASS")
     print("ASSERTIONS=ed25519_proof,owner_approval,signed_status,acl_deny,heartbeat,system_info,job_lifecycle_audit,fingerprint_revoke,post_revoke_401,audit_revoke")
