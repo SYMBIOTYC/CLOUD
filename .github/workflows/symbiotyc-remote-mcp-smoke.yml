@@ -31,7 +31,7 @@ jobs:
               name: "symbiotyc-remoteview",
               healthName: "symbiotyc-remoteview-secure",
               base: "https://symbiotyc-remoteview-mcp-secure.vladyslavchaplygin.workers.dev",
-              requiredTools: ["remote_pair", "remote_status", "remote_execute", "remote_job_result", "remote_job_cancel", "remote_enrollment_session", "remote_enrollment_list", "remote_enrollment_approve"]
+              authRequired: true
             },
             {
               name: "symbiotyc-browser-remote",
@@ -60,6 +60,34 @@ jobs:
             const health = await jsonRequest(endpoint.base + "/health");
             assert.equal(health.ok, true, `${endpoint.name} health not ok`);
             assert.equal(health.name, endpoint.healthName || endpoint.name, `${endpoint.name} health identity mismatch`);
+
+            if (endpoint.authRequired) {
+              const denied = await fetch(endpoint.base + "/mcp", {
+                method: "POST",
+                signal: AbortSignal.timeout(15000),
+                headers: {
+                  accept: "application/json, text/event-stream",
+                  "content-type": "application/json"
+                },
+                body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: {
+                  protocolVersion: "2025-03-26", capabilities: {},
+                  clientInfo: { name: "symbiotyc-anonymous-boundary-smoke", version: "1.0.0" }
+                } })
+              });
+              const deniedBody = await denied.text();
+              assert.equal(denied.status, 401, `${endpoint.name} must reject unauthenticated MCP requests; received HTTP ${denied.status}: ${deniedBody.slice(0, 300)"}`);
+              const denial = JSON.parse(deniedBody);
+              assert.equal(denial.error, "unauthorized");
+              results.push({
+                service: endpoint.name,
+                version: health.version,
+                health: "ok",
+                anonymous_mcp: "denied",
+                anonymous_status: denied.status,
+                authenticated_tools_list: "not_tested_no_ci_credential"
+              });
+              continue;
+            }
 
             const initialized = await jsonRequest(endpoint.base + "/mcp", {
               method: "POST",
@@ -108,5 +136,9 @@ jobs:
             });
           }
 
-          console.log(JSON.stringify({ status: "PASS", services: results }));
+          console.log(JSON.stringify({
+            status: "PASS",
+            caveat: "RemoteView authenticated MCP initialize/tools/list is not tested by this anonymous workflow; only the public health route and fail-closed 401 boundary are verified.",
+            services: results
+          }));
           NODE
