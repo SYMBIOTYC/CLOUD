@@ -9,7 +9,7 @@ Relationships are typed, directed edges. A documented architecture edge or confi
 
 | Relation ID | From | To | Relation type | Evidence state |
 |---|---|---|---|---|
-| `edge.amphetamin.group` | AMPHETAMIN MCP | GROUP | Compute intent submission | Provider binding observed 2026-12-09; runtime requests and compute dispatch remain unverified |
+| `edge.amphetamin.group` | AMPHETAMIN MCP | GROUP | Service Binding | Configured Worker Service Binding observed 2026-12-09; runtime calls and compute dispatch remain unverified |
 | `edge.group.compute-classes` | GROUP | Compute class repositories | Worker coordination contract | Source/documentation relationship; persistent capacity unverified |
 | `edge.cloud.ecosystem-registry` | CLOUD | Ecosystem Registry | Public catalog reference | Public repository links |
 | `edge.cloud.docs` | CLOUD | GitHub Pages | Static documentation publication | Workflow succeeded 2026-12-09; independent HTTP reachability remains unverified |
