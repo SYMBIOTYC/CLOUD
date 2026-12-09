@@ -27,8 +27,8 @@ jobs:
           const endpoints = [
             {
               name: "symbiotyc-remoteview",
-              base: "https://symbiotyc-remoteview-mcp.vladyslavchaplygin.workers.dev",
-              requiredTools: ["remote_pair", "remote_status", "remote_execute", "remote_job_result"]
+              base: "https://symbiotyc-remoteview-mcp-secure.vladyslavchaplygin.workers.dev",
+              requiredTools: ["remote_pair", "remote_status", "remote_execute", "remote_job_result", "remote_job_cancel", "remote_enrollment_session", "remote_enrollment_list", "remote_enrollment_approve"]
             },
             {
               name: "symbiotyc-browser-remote",
@@ -75,10 +75,17 @@ jobs:
             const protocol = initialized.result?.protocolVersion;
             assert.equal(typeof protocol, "string");
 
+            const ping = await jsonRequest(endpoint.base + "/mcp", {
+              method: "POST",
+              headers: { "MCP-Protocol-Version": protocol },
+              body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "ping", params: {} })
+            });
+            assert.equal(ping.jsonrpc, "2.0");
+
             const listed = await jsonRequest(endpoint.base + "/mcp", {
               method: "POST",
               headers: { "MCP-Protocol-Version": protocol },
-              body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} })
+              body: JSON.stringify({ jsonrpc: "2.0", id: 3, method: "tools/list", params: {} })
             });
             const tools = listed.result?.tools;
             assert.ok(Array.isArray(tools), `${endpoint.name} did not return tools/list`);
@@ -92,6 +99,7 @@ jobs:
               version: health.version,
               protocol,
               health: "ok",
+              ping: "ok",
               tool_count: names.length,
               tools: names
             });
