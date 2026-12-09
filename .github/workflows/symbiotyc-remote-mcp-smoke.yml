@@ -1,4 +1,4 @@
-name: Symbiotyc Remote MCP health and tool-list smoke
+name: Symbiotyc Remote MCP health and auth-boundary smoke
 
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Verify public RemoteView and Browser MCP endpoints
+      - name: Verify public RemoteView health, 401 boundary and Browser MCP tool discovery
         shell: bash
         run: |
           set -euo pipefail
