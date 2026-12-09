@@ -1,6 +1,6 @@
 schema_version: "1.0"
 catalog: "Symbiotyc Cloud Public Relationship Map"
-snapshot_date: "2026-12-02"
+snapshot_date: "2026-12-09"
 relationships:
   - id: edge.amphetamin.group
     from: component.amphetamin-mcp
@@ -21,4 +21,5 @@ relationships:
     from: component.cloud
     to: component.public-api-wiki
     type: publishes_documentation
-    status: workflow_source_added_pages_pending
+    status: pages_workflow_deployed_http_reachability_unverified
+    evidence: https://github.com/SYMBIOTYC/CLOUD/actions/runs/48315191127

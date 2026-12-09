@@ -5,7 +5,7 @@ description: Browse source-observed Symbiotyc Cloud API routes, methods, side ef
 
 # Symbiotyc Cloud API Catalog
 
-**Snapshot:** 2026-12-02. **Base URL:** not published; no public production API base URL has been independently verified. **Authentication:** protected control-plane routes are documented in source, but the production auth binding is not verified as complete. Do not send requests to guessed hosts.
+**Snapshot:** 2026-12-09. **Base URL:** not published; no public production API base URL has been independently verified. **Authentication:** protected control-plane routes are documented in source, but the production auth binding is not verified as complete. Do not send requests to guessed hosts.
 
 ## Source-observed route inventory
 
@@ -20,6 +20,19 @@ The following routes were observed in the control-plane source inventory. Reques
 | `api.control.quotas_summary` | GET | `/v1/quotas/summary` | Read | Source-observed | Live authenticated request not verified |
 | `api.control.scheduler_preview` | POST | `/v1/scheduler/preview` | Preview only | Source-observed | Does not reserve or dispatch compute |
 | `api.control.failover_preview` | POST | `/v1/failover/preview` | Preview only | Source-observed | Does not execute failover |
+
+
+## MCP integration surfaces
+
+These are distinct service endpoints, not additional REST control-plane routes. All use the MCP JSON-RPC endpoint path `/mcp`; service identity and authentication boundary differ. No public base URL is published here.
+
+| API ID | Service | Method / path | Authentication boundary | Evidence status | Scope |
+|---|---|---|---|---|---|
+| `api.amphetamin.mcp` | AMPHETAMIN MCP | POST `/mcp` | Cloudflare Access Managed OAuth / DCR | Worker and bindings observed; authenticated roundtrip unverified | Read-only: `group.health`, `compute_capabilities`, `compute_get_job` |
+| `api.remoteview.production.mcp` | RemoteView production MCP | POST `/mcp` | RemoteView session and agent credentials behind secure ingress | Public edge health and anonymous rejection verified; authenticated tools and device E2E pending | Operation-scoped remote management |
+| `api.remoteview.oauth.staging.mcp` | RemoteView OAuth staging MCP | POST `/mcp` | Cloudflare Access Managed OAuth JWT | Configuration and upstream binding observed; external OAuth and authenticated MCP E2E unverified | Staging only; separate from owner-device enrollment |
+
+The 2026-12-09 public-edge smoke verified RemoteView edge identity/version and rejected anonymous MCP initialization with HTTP 401. It did **not** verify an authenticated MCP handshake, tool discovery, device pairing, heartbeat freshness or `system_info`. Browser Remote MCP separately passed health, initialize, ping and `tools/list` with eight advertised tools; no host action or device access was invoked.
 
 ## Contract completeness
 
