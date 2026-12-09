@@ -3,6 +3,8 @@ name: Symbiotyc Remote MCP health and tool-list smoke
 on:
   push:
     branches: [main, ci/symbiotyc-mcp-smoke]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
