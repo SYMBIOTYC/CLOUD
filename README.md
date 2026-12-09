@@ -21,7 +21,7 @@ The documentation uses Docusaurus 3.10.2 and local search plugin 0.55.3. Node.js
 
 - `catalog/apis.yaml`
 - `catalog/agents.yaml`
-- `catalog/components.yaml`
+- `catalog/components.yaml` — public-safe component and provider-resource counts (snapshot 2026-12-09)
 - `catalog/relations.yaml`
 - `catalog/platform-parameters.yaml`
 - `openapi/symbiotyc-cloud-observed.openapi.yaml`

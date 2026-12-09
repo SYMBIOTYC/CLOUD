@@ -1,6 +1,6 @@
 schema_version: "1.0"
 catalog: "Symbiotyc Cloud Public Component Catalog"
-snapshot_date: "2026-12-02"
+snapshot_date: "2026-12-09"
 components:
   - id: component.cloud
     sector: platform
@@ -46,4 +46,34 @@ components:
     sector: integration
     name: AMPHETAMIN MCP integration
     source: https://github.com/SYMBIOTYC/GROUP
-    status: architecture_documented_e2e_pending
+    status: worker_and_bindings_observed_authenticated_mcp_e2e_pending
+  - id: component.cloudflare.workers
+    sector: cloud-runtime
+    name: Cloudflare Worker scripts
+    source: sanitized provider inventory snapshot 2026-12-09; private evidence in Cloud Wiki
+    status: provider_inventory_observed_not_health_verified
+    count: 36
+  - id: component.cloudflare.d1
+    sector: data
+    name: Cloudflare D1 databases
+    source: sanitized provider inventory snapshot 2026-12-09; private evidence in Cloud Wiki
+    status: provider_inventory_observed_not_schema_or_health_verified
+    count: 10
+  - id: component.cloudflare.kv
+    sector: storage
+    name: Cloudflare Workers KV namespaces
+    source: sanitized provider inventory snapshot 2026-12-09; private evidence in Cloud Wiki
+    status: provider_inventory_observed_not_data_or_health_verified
+    count: 17
+  - id: component.cloudflare.queues
+    sector: messaging
+    name: Cloudflare Queues
+    source: sanitized provider inventory snapshot 2026-12-09; private evidence in Cloud Wiki
+    status: provider_inventory_observed_delivery_unverified
+    count: 4
+  - id: component.cloudflare.durable-objects
+    sector: state
+    name: Cloudflare Durable Object namespaces
+    source: sanitized provider inventory snapshot 2026-12-09; private evidence in Cloud Wiki
+    status: provider_inventory_observed_runtime_unverified
+    count: 2
