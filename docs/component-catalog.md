@@ -16,6 +16,7 @@ This page contains public-safe architectural components. Internal resource ident
 | `component.vps` | VPS worker class | Compute | [CLOUD-VPS](https://github.com/SYMBIOTYC/CLOUD-VPS) | Repository/CI evidence only; persistent VPS not established |
 | `component.ecosystem-registry` | Ecosystem Registry | Registry | [Ecosystem-Registry](https://github.com/SYMBIOTYC/Ecosystem-Registry) | Canonical public asset/repository registry |
 | `component.plugins` | Public plugin workflow/runtime | Integration | [PLUGINS](https://github.com/SYMBIOTYC/PLUGINS) | Public source; individual integrations need independent auth/E2E verification |
+| `component.amphetamin-mcp` | AMPHETAMIN MCP ingress | Integration | [GROUP](https://github.com/SYMBIOTYC/GROUP) | Worker deployment and GROUP/D1 bindings observed on 2026-12-09; three read-only tools are documented; authenticated external MCP E2E remains unverified |
 
 ## Component status requirements
 
