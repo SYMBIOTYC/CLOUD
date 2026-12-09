@@ -1,21 +1,24 @@
 openapi: 3.1.0
 info:
-  title: Symbiotyc Cloud Control Plane — observed route inventory
+  title: Symbiotyc Cloud — observed API surface inventory
   version: 0.1.0
   description: >-
-    Partial route inventory extracted from source-level evidence as of 2026-12-02.
-    This is not a complete production API contract. No public server URL is verified.
-    Authentication, request/response schemas, rate limits and live availability are
-    not established by this document. Do not generate production clients from this
-    partial inventory.
+    Partial route inventory updated 2026-12-09. It contains seven source-observed
+    Control Plane REST routes and one deployed-but-authenticated-E2E-unverified
+    AMPHETAMIN MCP ingress. This is not a complete production API contract.
+    No public server URL is verified. Authentication, request/response schemas,
+    rate limits and live availability are not established for the documented
+    routes. Do not generate production clients from this partial inventory.
   contact:
     name: Symbiotyc Cloud
     url: https://github.com/SYMBIOTYC/CLOUD
 tags:
   - name: Inventory
-    description: Source-observed read-only inventory routes.
+    description: Source-observed read-only Control Plane inventory routes.
   - name: Preview
     description: Non-dispatching planning and failover preview routes.
+  - name: MCP
+    description: Protected MCP integration surface; authenticated external protocol verification remains pending.
 paths:
   /v1/providers:
     get:
@@ -147,6 +150,36 @@ paths:
       responses:
         '200':
           description: Preview response shape not yet verified.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+  /mcp:
+    post:
+      operationId: invokeAmphetaminMcp
+      tags: [MCP]
+      summary: Invoke the AMPHETAMIN MCP endpoint
+      description: >-
+        MCP Streamable HTTP / JSON-RPC ingress. The documented tool surface is
+        read-only. Provider deployment and internal binding metadata are
+        observed, but the authenticated external OAuth handshake, live MCP
+        initialize/tools/list, exact schemas and public reachability remain
+        unverified. No public server URL is published.
+      x-symbiotyc-evidence: deployed-unverified
+      x-symbiotyc-auth: cloudflare-access-managed-oauth
+      x-symbiotyc-schema-status: unverified
+      x-symbiotyc-side-effect: read-only
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          description: MCP JSON-RPC response shape not yet verified.
           content:
             application/json:
               schema:
