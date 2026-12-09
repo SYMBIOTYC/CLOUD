@@ -46,7 +46,7 @@ components:
     sector: integration
     name: AMPHETAMIN MCP integration
     source: https://github.com/SYMBIOTYC/GROUP
-    status: architecture_documented_e2e_pending
+    status: worker_and_bindings_observed_authenticated_mcp_e2e_pending
   - id: component.cloudflare.workers
     sector: cloud-runtime
     name: Cloudflare Worker scripts
