@@ -26,6 +26,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Test catalog integrity validator
+        run: npm run test:catalog-integrity
       - name: Validate machine-readable catalogs
         run: npm run validate:catalogs
       - name: Validate OpenAPI against public API catalog and redaction gate
