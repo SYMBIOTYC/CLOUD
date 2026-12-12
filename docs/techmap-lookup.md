@@ -18,7 +18,9 @@ The index is generated from the public YAML catalogs during every Docusaurus bui
 | Field | Meaning |
 |---|---|
 | `schema_version` | Index format version |
-| `generated_at` | UTC build timestamp |\n| `snapshot_dates` | Source snapshot date for each catalog kind; dates are not collapsed into one misleading timestamp |\n| `records[].snapshot_date` | Snapshot date inherited from that record's source catalog |
+| `generated_at` | UTC build timestamp | 
+| `snapshot_dates` | Source snapshot date for each catalog kind; dates are not collapsed into one misleading timestamp | 
+| `records[].snapshot_date` | Snapshot date inherited from that record's source catalog |
 | `record_count` | Number of indexed records |
 | `kinds` | Per-kind record counts |
 | `records[].id` | Stable catalog identifier |
