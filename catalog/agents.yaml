@@ -10,6 +10,7 @@ agents:
     capabilities: [repository_discovery, provenance_mapping, dependency_graph]
     allowed_tools: []
     authorization: not_granted
+    source_ref: catalog/agents.yaml
   - id: agent.knowledge-curator
     sector: knowledge
     role: maintain TechMap rows, evidence and freshness
@@ -17,6 +18,7 @@ agents:
     capabilities: [table_first_lookup, source_evidence, stale_marking]
     allowed_tools: []
     authorization: not_granted
+    source_ref: catalog/agents.yaml
   - id: agent.api-catalog-maintainer
     sector: api-catalog
     role: extract routes, validate schemas and maintain OpenAPI
@@ -24,6 +26,7 @@ agents:
     capabilities: [route_inventory, schema_validation, docs_generation]
     allowed_tools: []
     authorization: not_granted
+    source_ref: catalog/agents.yaml
   - id: agent.compute-scheduler
     sector: compute
     role: preview worker eligibility, quota and placement
@@ -31,6 +34,7 @@ agents:
     capabilities: [capacity_preview, quota_evaluation]
     allowed_tools: []
     authorization: not_granted
+    source_ref: catalog/agents.yaml
   - id: agent.worker-runtime
     sector: compute
     role: execute bounded isolated tasks
@@ -38,6 +42,7 @@ agents:
     capabilities: [isolated_execution, lease_handling, artifact_reporting]
     allowed_tools: []
     authorization: not_granted
+    source_ref: catalog/agents.yaml
   - id: agent.security-reviewer
     sector: security
     role: review authentication, authorization and capability boundaries
@@ -45,6 +50,7 @@ agents:
     capabilities: [auth_audit, schema_validation, policy_review]
     allowed_tools: []
     authorization: not_granted
+    source_ref: catalog/agents.yaml
   - id: agent.recovery-operator
     sector: reliability
     role: maintain backup and restore evidence
@@ -52,6 +58,7 @@ agents:
     capabilities: [restore_drills, integrity_checks, recovery_metrics]
     allowed_tools: []
     authorization: not_granted
+    source_ref: catalog/agents.yaml
   - id: agent.sa2spine-pipeline
     sector: sa2spine
     role: coordinate PSD-to-Spine artifact workflows
@@ -59,6 +66,7 @@ agents:
     capabilities: [psd_tree, spine_json, atlas_validation, player_e2e]
     allowed_tools: []
     authorization: not_granted
+    source_ref: catalog/agents.yaml
   - id: agent.provider-inventory-auditor
     sector: platform-intelligence
     role: reconcile provider resources and account-scope metadata
