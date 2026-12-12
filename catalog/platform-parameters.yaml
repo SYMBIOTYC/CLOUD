@@ -79,3 +79,24 @@ parameters:
     value_type: security_contract
     status: source_observed
     source: https://github.com/SYMBIOTYC/CLOUD/blob/main/scripts/techmap-client.mjs
+  - id: integration.remoteview.edge_version
+    sector: integration
+    name: RemoteView secure edge version
+    value: "1.0.5"
+    value_type: semver
+    status: deployed_http_verified
+    source: https://github.com/SYMBIOTYC/CLOUD/actions/runs/49022908705
+  - id: integration.remoteview.anonymous_auth_boundary
+    sector: security
+    name: RemoteView anonymous MCP initialize response
+    value: "401 unauthorized"
+    value_type: http_status
+    status: deployed_http_verified
+    source: https://github.com/SYMBIOTYC/CLOUD/actions/runs/49022908705
+  - id: integration.remoteview.authenticated_tools_list
+    sector: integration
+    name: RemoteView authenticated MCP tools/list verification
+    value: not_tested_no_ci_credential
+    value_type: test_status
+    status: source_observed
+    source: https://github.com/SYMBIOTYC/CLOUD/actions/runs/49022908705
