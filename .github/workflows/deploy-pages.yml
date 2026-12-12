@@ -38,6 +38,12 @@ jobs:
         run: npm run test:seo
       - name: Test TechMap index
         run: npm run test:techmap
+      - name: Test shared TechMap client
+        run: npm run test:techmap-client
+      - name: Verify remote TechMap CLI consumer
+        run: npm run techmap:lookup -- --remote --id component.techmap-static-index
+      - name: Verify agent preflight consumer
+        run: npm run techmap:preflight -- --id component.techmap-static-index
       - name: Build documentation
         run: npm run build
       - name: Upload Pages artifact
