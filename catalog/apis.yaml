@@ -10,6 +10,7 @@ entries:
     path: /v1/providers
     side_effect: read
     status: source_observed
+    source_ref: evidence:control-plane-api-inventory-2026-12-02
     auth: protected_auth_pending
     request_schema: unknown
     response_schema: unknown
@@ -19,6 +20,7 @@ entries:
     path: /v1/resources
     side_effect: read
     status: source_observed
+    source_ref: evidence:control-plane-api-inventory-2026-12-02
     auth: protected_auth_pending
     request_schema: unknown
     response_schema: unknown
@@ -28,6 +30,7 @@ entries:
     path: /v1/agents
     side_effect: read
     status: source_observed
+    source_ref: evidence:control-plane-api-inventory-2026-12-02
     auth: protected_auth_pending
     request_schema: unknown
     response_schema: unknown
@@ -37,6 +40,7 @@ entries:
     path: /v1/quotas
     side_effect: read
     status: source_observed
+    source_ref: evidence:control-plane-api-inventory-2026-12-02
     auth: protected_auth_pending
     request_schema: unknown
     response_schema: unknown
@@ -46,6 +50,7 @@ entries:
     path: /v1/quotas/summary
     side_effect: read
     status: source_observed
+    source_ref: evidence:control-plane-api-inventory-2026-12-02
     auth: protected_auth_pending
     request_schema: unknown
     response_schema: unknown
@@ -55,6 +60,7 @@ entries:
     path: /v1/scheduler/preview
     side_effect: preview_only
     status: source_observed
+    source_ref: evidence:control-plane-api-inventory-2026-12-02
     auth: protected_auth_pending
     request_schema: unknown
     response_schema: unknown
@@ -64,6 +70,7 @@ entries:
     path: /v1/failover/preview
     side_effect: preview_only
     status: source_observed
+    source_ref: evidence:control-plane-api-inventory-2026-12-02
     auth: protected_auth_pending
     request_schema: unknown
     response_schema: unknown
