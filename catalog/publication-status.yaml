@@ -1,17 +1,17 @@
 schema_version: "1.0"
 catalog: "Symbiotyc Cloud API Wiki Publication Status"
-observed_at: "2026-12-02T16:57:15Z"
+observed_at: "2026-12-12T20:06:04Z"
 site:
   url: "https://symbiotyc.github.io/CLOUD/"
   source_repository: "https://github.com/SYMBIOTYC/CLOUD"
   deployment_target: "GitHub Pages"
   state: "deployed"
-  independent_http_probe: "unverified"
-  notes: "GitHub Pages deployment job succeeded. The web fetch path did not provide an independently verifiable HTTP response; do not equate deployment success with external reachability."
+  independent_http_probe: "verified_http_200"
+  notes: "GitHub Pages deployment run #94 succeeded; an independent fetch of the TechMap JSON returned HTTP 200 and valid JSON. This probe verifies the static index only, not control-plane API routes."
 workflow:
-  run_id: 46929938564
-  run_url: "https://github.com/SYMBIOTYC/CLOUD/actions/runs/46929938564"
-  head_commit: "411a50b5e1ab1452e41a3880c026c403da83235a"
+  run_id: 49020040746
+  run_url: "https://github.com/SYMBIOTYC/CLOUD/actions/runs/49020040746"
+  head_commit: "e5425d1cf7b1f04c402c7cbdd5a93f392e1a9453"
   conclusion: "success"
   jobs:
     - name: "build"
