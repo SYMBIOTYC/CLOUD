@@ -8,6 +8,10 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 */6 * * *'
+  workflow_run:
+    workflows: ["Build and deploy Symbiotyc Cloud API Wiki"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -18,6 +22,7 @@ concurrency:
 
 jobs:
   remote-mcp:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -146,6 +151,7 @@ jobs:
           NODE
 
   techmap-preflight:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
