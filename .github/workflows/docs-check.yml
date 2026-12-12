@@ -10,6 +10,9 @@ on:
       - '**.json'
       - '**.yaml'
       - '**.yml'
+      - '**.mjs'
+      - 'scripts/**'
+      - 'test/**'
       - 'openapi/**'
 
 permissions:
@@ -25,4 +28,8 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm run validate:catalogs
+      - run: npm run validate:openapi
+      - run: npm run test:contracts
+      - run: npm run test:seo
+      - run: npm run test:techmap
       - run: npm run build

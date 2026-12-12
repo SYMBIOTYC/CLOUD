@@ -1,6 +1,6 @@
 schema_version: "1.0"
 catalog: "Symbiotyc Cloud Public Platform Parameters"
-snapshot_date: "2026-12-02"
+snapshot_date: "2026-12-12"
 parameters:
   - id: docs.engine.docusaurus
     sector: documentation
@@ -30,3 +30,31 @@ parameters:
     value_type: semver
     status: used_for_partial_route_inventory
     source: https://spec.openapis.org/oas/v3.1.0
+  - id: docs.techmap.index.schema
+    sector: knowledge
+    name: Public TechMap index schema version
+    value: "1.0"
+    value_type: semver
+    status: source_defined_build_pending
+    source: docs/techmap-lookup.md
+  - id: docs.techmap.index.path
+    sector: knowledge
+    name: Public TechMap index path
+    value: "/techmap/index.json"
+    value_type: static_path
+    status: build_generated_http_unverified
+    source: docs/techmap-lookup.md
+  - id: docs.techmap.index.snapshot_dates
+    sector: knowledge
+    name: Public TechMap source snapshot dates
+    value: per_catalog
+    value_type: snapshot_policy
+    status: source_defined_build_pending
+    source: scripts/build-techmap-index.mjs
+  - id: docs.techmap.index.unique_ids
+    sector: knowledge
+    name: Public TechMap stable ID uniqueness
+    value: cross_catalog_unique
+    value_type: validation_rule
+    status: source_defined_build_pending
+    source: scripts/techmap-index-lib.mjs
