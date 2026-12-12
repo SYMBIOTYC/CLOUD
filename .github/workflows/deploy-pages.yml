@@ -38,6 +38,8 @@ jobs:
         run: npm run test:seo
       - name: Test TechMap index
         run: npm run test:techmap
+      - name: Test shared TechMap client
+        run: npm run test:techmap-client
       - name: Build documentation
         run: npm run build
       - name: Upload Pages artifact
