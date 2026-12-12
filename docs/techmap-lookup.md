@@ -62,6 +62,29 @@ npm run techmap:lookup -- --q scheduler --limit 20
 
 Supported filters: `--id`, `--sector`, `--kind`, `--q`, `--limit`. At least one filter is required; limit is 1–500.
 
+## Shared read-only client contract
+
+`scripts/techmap-client.mjs` exports `createTechMapClient()` for Node.js agents, MCP adapters and automations. It fetches the public index with HTTPS GET only, omits credentials, sends no authorization header, validates schema/record counts/stable IDs/kind counts, and caches the index in memory for 60 seconds by default. It never invokes an API, dispatches compute, or grants authorization.
+
+```js
+import { createTechMapClient } from './scripts/techmap-client.mjs';
+
+const techmap = createTechMapClient();
+const result = await techmap.lookup({ sector: 'knowledge', kind: 'component' });
+for (const record of result.results) {
+  console.log(record.id, record.status, record.freshness, record.source_ref);
+}
+```
+
+The default freshness windows are API 7 days, agent 24 hours, and component/relation/parameter 7 days. Consumers must treat `freshness: stale` as a stop-and-revalidate signal, not permission to trust or silently discard the record.
+
+### Independent consumers
+
+- Contributor CLI: `npm run techmap:lookup -- --remote --id component.techmap-static-index`
+- Agent preflight: `npm run techmap:preflight -- --id component.techmap-static-index`
+
+The preflight output includes `reusedRecordIds`, `staleRecordIds`, and `authorizationGranted: false`. Exit code 2 means at least one matched record is stale; revalidate the owning source before external discovery. These scripts are reference consumers; an MCP server or automation must import the same client and log reused IDs in its own execution record.
+
 ## Freshness and trust
 
 - The index is a public-safe read-only mirror of the public YAML catalogs, not the private TechMap.
