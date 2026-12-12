@@ -1,6 +1,6 @@
 schema_version: "1.0"
 catalog: "Symbiotyc Cloud Public Component Catalog"
-snapshot_date: "2026-12-09"
+snapshot_date: "2026-12-12"
 components:
   - id: component.cloud
     sector: platform
@@ -15,8 +15,8 @@ components:
   - id: component.techmap-static-index
     sector: knowledge
     name: Public TechMap Static Lookup Index
-    source: https://github.com/SYMBIOTYC/CLOUD/tree/main/catalog
-    status: build_generated_http_unverified
+    source: https://symbiotyc.github.io/CLOUD/techmap/index.json
+    status: deployed_http_verified
   - id: component.group
     sector: compute
     name: GROUP Compute Control Plane
