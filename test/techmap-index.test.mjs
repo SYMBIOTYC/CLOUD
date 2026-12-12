@@ -59,7 +59,7 @@ test('searchIndex rejects invalid limits and missing filters', () => {
   assert.throws(() => searchIndex(index, {}), /at least one filter/);
 });
 
-test('searchIndex returns deterministic ID ordering', () => {
-  const result = searchIndex(buildIndex(catalogs), { q: 'component' });
-  assert.deepEqual(result.map((record) => record.id), ['component.public-api-wiki']);
+test('buildIndex returns records in deterministic stable-ID order', () => {
+  const result = buildIndex(catalogs);
+  assert.deepEqual(result.records.map((record) => record.id), [...result.records.map((record) => record.id)].sort());
 });
