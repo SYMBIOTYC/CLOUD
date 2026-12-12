@@ -22,12 +22,14 @@ statuses:
     - provider_inventory_observed_delivery_unverified
     - provider_inventory_observed_runtime_unverified
   relations:
+    - source_observed
     - architecture_documented_runtime_unverified
     - contract_documented_persistent_capacity_unverified
     - public_source_link
     - deployed_http_unverified
     - deployed_http_verified
   parameters:
+    - source_observed
     - pinned_dependency
     - upstream_requirement
     - used_for_partial_route_inventory
