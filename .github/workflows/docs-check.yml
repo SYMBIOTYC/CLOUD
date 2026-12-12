@@ -27,6 +27,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
+      - run: npm run test:catalog-integrity
       - run: npm run validate:catalogs
       - run: npm run validate:openapi
       - run: npm run test:contracts

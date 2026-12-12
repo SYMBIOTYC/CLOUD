@@ -1,0 +1,35 @@
+schema_version: "1.0"
+catalog: "Symbiotyc Cloud Public Catalog Status Vocabulary"
+statuses:
+  apis:
+    - source_observed
+  agents:
+    - proposed
+    - blocked_preview_only
+    - target_contract
+  components:
+    - source_repository_initialized
+    - deployed_http_unverified
+    - deployed_http_verified
+    - source_observed_runtime_gates_pending
+    - repository_and_ci_observed
+    - canonical_public_registry
+    - source_observed
+    - worker_and_bindings_observed_authenticated_mcp_e2e_pending
+    - provider_inventory_observed_not_health_verified
+    - provider_inventory_observed_not_schema_or_health_verified
+    - provider_inventory_observed_not_data_or_health_verified
+    - provider_inventory_observed_delivery_unverified
+    - provider_inventory_observed_runtime_unverified
+  relations:
+    - architecture_documented_runtime_unverified
+    - contract_documented_persistent_capacity_unverified
+    - public_source_link
+    - deployed_http_unverified
+    - deployed_http_verified
+  parameters:
+    - pinned_dependency
+    - upstream_requirement
+    - used_for_partial_route_inventory
+    - deployed_http_verified
+    - build_and_http_verified

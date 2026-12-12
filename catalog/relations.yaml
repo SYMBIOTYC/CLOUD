@@ -7,23 +7,28 @@ relationships:
     to: component.group
     type: compute_intent_submission
     status: architecture_documented_runtime_unverified
+    source_ref: https://github.com/SYMBIOTYC/GROUP
   - id: edge.group.compute-classes
     from: component.group
     to: component.compute-classes
     type: worker_class_coordination
     status: contract_documented_persistent_capacity_unverified
+    source_ref: https://github.com/SYMBIOTYC/GROUP
   - id: edge.cloud.ecosystem-registry
     from: component.cloud
     to: component.ecosystem-registry
     type: catalog_reference
     status: public_source_link
+    source_ref: https://github.com/SYMBIOTYC/Ecosystem-Registry
   - id: edge.cloud.docs
     from: component.cloud
     to: component.public-api-wiki
     type: publishes_documentation
     status: deployed_http_unverified
+    source_ref: https://github.com/SYMBIOTYC/CLOUD
   - id: edge.cloud.techmap-index
     from: component.cloud
     to: component.techmap-static-index
     type: publishes_machine_readable_catalog
     status: deployed_http_verified
+    source_ref: https://symbiotyc.github.io/CLOUD/techmap/index.json
