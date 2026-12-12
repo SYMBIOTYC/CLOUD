@@ -11,7 +11,7 @@ components:
     sector: knowledge
     name: Symbiotyc Cloud API Wiki
     source: https://github.com/SYMBIOTYC/CLOUD
-    status: deployed_http_unverified
+    status: deployed_http_verified
   - id: component.techmap-static-index
     sector: knowledge
     name: Public TechMap Static Lookup Index

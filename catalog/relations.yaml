@@ -24,7 +24,7 @@ relationships:
     from: component.cloud
     to: component.public-api-wiki
     type: publishes_documentation
-    status: deployed_http_unverified
+    status: deployed_http_verified
     source_ref: https://github.com/SYMBIOTYC/CLOUD
   - id: edge.cloud.techmap-index
     from: component.cloud
