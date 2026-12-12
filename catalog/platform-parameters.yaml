@@ -58,3 +58,24 @@ parameters:
     value_type: validation_rule
     status: build_and_http_verified
     source: https://symbiotyc.github.io/CLOUD/techmap/index.json
+  - id: docs.techmap.client.cache_ttl_ms
+    sector: knowledge
+    name: Shared client in-memory cache TTL
+    value: 60000
+    value_type: integer
+    status: source_observed
+    source: https://github.com/SYMBIOTYC/CLOUD/blob/main/scripts/techmap-client.mjs
+  - id: docs.techmap.client.freshness_ttl
+    sector: knowledge
+    name: Shared client per-kind freshness TTL
+    value: "api=7d;agent=24h;component=7d;relation=7d;parameter=7d"
+    value_type: freshness_policy
+    status: source_observed
+    source: https://github.com/SYMBIOTYC/CLOUD/blob/main/scripts/techmap-client.mjs
+  - id: docs.techmap.client.auth_boundary
+    sector: security
+    name: Shared client network authorization boundary
+    value: "HTTPS GET; credentials omitted; no authorization header; no write or invoke methods"
+    value_type: security_contract
+    status: source_observed
+    source: https://github.com/SYMBIOTYC/CLOUD/blob/main/scripts/techmap-client.mjs
