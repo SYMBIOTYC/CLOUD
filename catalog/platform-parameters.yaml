@@ -44,3 +44,17 @@ parameters:
     value_type: static_path
     status: build_generated_http_unverified
     source: docs/techmap-lookup.md
+  - id: docs.techmap.index.snapshot_dates
+    sector: knowledge
+    name: Public TechMap source snapshot dates
+    value: per_catalog
+    value_type: snapshot_policy
+    status: source_defined_build_pending
+    source: scripts/build-techmap-index.mjs
+  - id: docs.techmap.index.unique_ids
+    sector: knowledge
+    name: Public TechMap stable ID uniqueness
+    value: cross_catalog_unique
+    value_type: validation_rule
+    status: source_defined_build_pending
+    source: scripts/techmap-index-lib.mjs
