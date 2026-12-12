@@ -38,3 +38,9 @@ relationships:
     type: provides_read_only_lookup_client
     status: source_observed
     source_ref: https://github.com/SYMBIOTYC/CLOUD/blob/main/scripts/techmap-client.mjs
+  - id: edge.cloud.remoteview-health-gate
+    from: component.cloud
+    to: component.remoteview-mcp
+    type: required_integration_health_and_auth_boundary_gate
+    status: deployed_http_verified
+    source_ref: https://github.com/SYMBIOTYC/CLOUD/actions/runs/49022908705
