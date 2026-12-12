@@ -92,3 +92,11 @@ components:
     name: Shared TechMap read-only client
     source: https://github.com/SYMBIOTYC/CLOUD/blob/main/scripts/techmap-client.mjs
     status: source_observed
+  - id: component.remoteview-mcp
+    sector: integration
+    name: Symbiotyc RemoteView MCP
+    source: https://github.com/SYMBIOTYC/CLOUD/actions/workflows/symbiotyc-remote-mcp-smoke.yml
+    source_ref: https://github.com/SYMBIOTYC/CLOUD/actions/runs/49022908705
+    status: deployed_http_verified
+    verification_scope: public_health_http_200_and_anonymous_mcp_401_only
+    authenticated_tools_list: not_tested_no_ci_credential
