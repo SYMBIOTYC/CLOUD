@@ -85,6 +85,10 @@ The default freshness windows are API 7 days, agent 24 hours, and component/rela
 
 The preflight output includes `reusedRecordIds`, `staleRecordIds`, and `authorizationGranted: false`. Exit code 2 means at least one matched record is stale; revalidate the owning source before external discovery. These scripts are reference consumers; an MCP server or automation must import the same client and log reused IDs in its own execution record.
 
+## Required RemoteView integration gate
+
+The recurring integration workflow includes Symbiotyc RemoteView as a required health/auth-boundary check alongside TechMap preflight. The current evidence confirms the public health endpoint (HTTP 200, edge version 1.0.5) and fail-closed anonymous MCP initialize (HTTP 401). Authenticated RemoteView `tools/list` and device E2E are explicitly not verified because the CI credential is unavailable. Do not treat this smoke as authenticated MCP acceptance.
+
 ## Freshness and trust
 
 - The index is a public-safe read-only mirror of the public YAML catalogs, not the private TechMap.
