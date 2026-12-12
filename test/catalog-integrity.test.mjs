@@ -30,6 +30,12 @@ test('rejects missing required fields in every catalog family', () => {
   }
 });
 
+test('accepts existing stable IDs with underscore segments', () => {
+  const fixture = valid();
+  fixture.apis.entries[0].id = 'api.control.quotas_summary';
+  assert.doesNotThrow(() => validateCatalogs(fixture, vocabulary));
+});
+
 test('rejects duplicate IDs across different catalogs', () => {
   const fixture = valid();
   fixture.agents.agents[0].id = fixture.apis.entries[0].id;
