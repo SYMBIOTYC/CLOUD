@@ -14,7 +14,8 @@
     "test:contracts": "node --test tests/openapi-catalog-contract.test.mjs",
     "build:techmap-index": "node scripts/build-techmap-index.mjs",
     "techmap:lookup": "node scripts/techmap-lookup.mjs",
-    "test:techmap": "node --test test/techmap-index.test.mjs"
+    "test:techmap": "node --test test/techmap-index.test.mjs",
+    "test:catalog-integrity": "node --test test/catalog-integrity.test.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
