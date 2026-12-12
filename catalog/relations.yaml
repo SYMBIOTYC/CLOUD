@@ -32,3 +32,9 @@ relationships:
     type: publishes_machine_readable_catalog
     status: deployed_http_verified
     source_ref: https://symbiotyc.github.io/CLOUD/techmap/index.json
+  - id: edge.cloud.techmap-client
+    from: component.public-api-wiki
+    to: component.techmap-client
+    type: provides_read_only_lookup_client
+    status: source_observed
+    source_ref: https://github.com/SYMBIOTYC/CLOUD/blob/main/scripts/techmap-client.mjs
