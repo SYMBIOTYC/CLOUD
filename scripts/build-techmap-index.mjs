@@ -10,12 +10,18 @@ const relationsDoc = load('catalog/relations.yaml');
 const parametersDoc = load('catalog/platform-parameters.yaml');
 
 const index = buildIndex({
-  snapshot_date: apisDoc.snapshot_date,
   apis: apisDoc.entries,
   agents: agentsDoc.agents,
   components: componentsDoc.components,
   relations: relationsDoc.relationships,
-  parameters: parametersDoc.parameters
+  parameters: parametersDoc.parameters,
+  snapshot_dates: {
+    apis: apisDoc.snapshot_date,
+    agents: agentsDoc.snapshot_date,
+    components: componentsDoc.snapshot_date,
+    relations: relationsDoc.snapshot_date,
+    parameters: parametersDoc.snapshot_date
+  }
 }, new Date().toISOString());
 
 fs.mkdirSync('static/techmap', { recursive: true });
