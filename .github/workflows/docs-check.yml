@@ -34,4 +34,8 @@ jobs:
       - run: npm run test:seo
       - run: npm run test:techmap
       - run: npm run test:techmap-client
+      - name: Verify remote TechMap CLI consumer
+        run: npm run techmap:lookup -- --remote --id component.techmap-static-index
+      - name: Verify agent preflight consumer
+        run: npm run techmap:preflight -- --id component.techmap-static-index
       - run: npm run build
