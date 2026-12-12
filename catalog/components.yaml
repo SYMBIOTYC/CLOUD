@@ -87,3 +87,8 @@ components:
     source_ref: evidence:provider-inventory-snapshot-2026-12-09
     status: provider_inventory_observed_runtime_unverified
     count: 2
+  - id: component.techmap-client
+    sector: knowledge
+    name: Shared TechMap read-only client
+    source: https://github.com/SYMBIOTYC/CLOUD/blob/main/scripts/techmap-client.mjs
+    status: source_observed
