@@ -10,7 +10,7 @@ A public, searchable catalog of Symbiotyc Cloud platform interfaces, agent roles
 
 <div className="statusNote">
 
-**Publication status (2026-12-02):** GitHub Actions build, catalog validation, artifact upload and GitHub Pages deployment all completed successfully in [workflow run #6](https://github.com/SYMBIOTYC/CLOUD/actions/runs/46929938564). Independent HTTP reachability of the public URL has not yet been confirmed. Live API route availability is a separate, unverified gate.
+**Publication status (2026-12-12):** GitHub Actions catalog validation, OpenAPI/redaction checks, Docusaurus build and GitHub Pages deployment succeeded in [workflow run #99](https://github.com/SYMBIOTYC/CLOUD/actions/runs/49021185860). Independent fetches confirmed the public homepage and TechMap lookup page are reachable; the static index returned schema 1.0 JSON with 57 records. Live API route availability and authenticated runtime behavior remain separate, unverified gates.
 
 </div>
 
