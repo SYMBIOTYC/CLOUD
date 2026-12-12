@@ -7,7 +7,7 @@ const FAMILIES = [
 ];
 
 const METHODS = new Set(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']);
-const ID_PATTERN = /^[a-z0-9]+(?:[.-][a-z0-9]+)+$/;
+const ID_PATTERN = /^[a-z0-9]+(?:[.-][a-z0-9_]+)+$/;
 const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 const TIMESTAMP_PATTERN = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/;
 const SECRET_PATTERNS = [
