@@ -33,4 +33,5 @@ jobs:
       - run: npm run test:contracts
       - run: npm run test:seo
       - run: npm run test:techmap
+      - run: npm run test:techmap-client
       - run: npm run build
