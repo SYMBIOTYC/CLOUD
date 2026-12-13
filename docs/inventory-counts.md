@@ -1,3 +1,8 @@
+---
+title: SYMBIOTYC Cloud inventory counts
+description: Dated public summary of repository, asset, TechMap and provider inventory counts with evidence boundaries.
+---
+
 # SYMBIOTYC Cloud inventory counts
 
 **Snapshot:** 2026-12-09  
