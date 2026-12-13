@@ -1,0 +1,58 @@
+schema_version: "1.0"
+catalog: "Symbiotyc Cloud Public Inventory Summary"
+snapshot_date: "2026-12-09"
+publication_policy:
+  mode: aggregate_only
+  source_of_truth: "Private Cloud Wiki TechMap and canonical Ecosystem Registry"
+  authorization_source: false
+  resource_identifiers_published: false
+  secrets_or_private_hostnames_published: false
+public_catalog:
+  components: 14
+  api_routes: 7
+  agent_roles: 22
+  relationships: 4
+  platform_parameters: 4
+techmap:
+  components_table_rows: 101
+  component_row_definition: "69 concrete provider resource records across two separately scoped profiles plus profile, resource-family, summary, repository, service and architecture records"
+  parameters_table_rows: 49
+  stale_historical_runtime_smoke_rows: 5
+  relations_table_rows: 57
+  relation_row_definition: "50 typed provider binding edges and seven architecture/documentation relationships"
+  api_table_rows: 10
+  api_row_definition: "Seven control-plane route records and three integration MCP surface records"
+  agent_table_rows: 22
+  agent_status:
+    proposed: 21
+    blocked: 1
+    authorized: 0
+provider_resources:
+  cloudflare:
+    workers: 36
+    d1_databases: 10
+    kv_namespaces: 17
+    queues: 4
+    durable_object_namespaces: 2
+    typed_binding_edges: 50
+    worker_deployment_records: "36/36"
+    latest_traffic_allocation: "100 percent to one version for each listed Worker"
+    health_verified: false
+    end_to_end_verified: false
+    queue_producers: 0
+    queue_delivery_verified: false
+    r2_enabled: false
+registry_context:
+  repository_records: 86
+  asset_records: 72
+  snapshot_date: "2026-12-03"
+  source: "https://github.com/SYMBIOTYC/Ecosystem-Registry"
+interpretation:
+  - "These are distinct counting domains; do not add them together."
+  - "TechMap table rows are not unique products, production services, or authorization grants."
+  - "Provider deployment and traffic-allocation metadata do not establish health or end-to-end behavior."
+  - "The two Cloudflare profiles remain separate scopes; access does not establish common ownership."
+sources:
+  techmap: "https://github.com/SYMBIOTYC/SYMBIOTYC-CLOUD-WIKI/blob/main/registry/techmap/README.md"
+  infrastructure: "https://github.com/SYMBIOTYC/SYMBIOTYC-CLOUD-WIKI/blob/main/registry/infrastructure.yaml"
+  provider_audit: "https://github.com/SYMBIOTYC/SYMBIOTYC-CLOUD-WIKI/blob/main/docs/cloudflare-live-resource-inventory-2026-12-09.md"
